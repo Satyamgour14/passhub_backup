@@ -1,0 +1,120 @@
+/**
+ * remove unusefull comumns (Join Event, Upcoming Event, Favourite)
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+    return knex.raw(`DROP PROCEDURE IF EXISTS get_all_customer_list`)
+        .then(() => {
+            return knex.raw(`CREATE PROCEDURE get_all_customer_list(
+        IN searchValue VARCHAR(100),
+        IN limitValue INT, 
+        IN offsetValue INT,
+        IN orderByValue VARCHAR(50),
+        IN orderValue VARCHAR(10)
+
+    ) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+    BEGIN
+        DECLARE sql_query TEXT;
+        
+            SET @sql_query = '
+                SELECT
+                    users.id,
+                    CONCAT(users.first_name, " ", users.last_name) AS name,
+                    users.email,
+                    users.status,
+                    users.user_image_relative_path AS image
+                
+                FROM users
+                WHERE users.user_type = 1 AND users.is_default_user = 0 AND users.is_deleted = 0
+            ';
+        
+        IF searchValue IS NOT NULL AND searchValue != '' THEN
+            SET @sql_query = CONCAT(@sql_query, ' 
+                AND ( CONCAT(users.first_name, " ", users.last_name) LIKE ? OR users.email LIKE ? ) 
+            ');
+        END IF;
+
+        SET @sql_query = CONCAT(@sql_query, " GROUP BY users.id ORDER BY ", orderByValue, " ", orderValue, " LIMIT ? OFFSET ? ");
+
+        PREPARE final_query FROM @sql_query;
+        SET @limitValue = limitValue;
+        SET @offsetValue = offsetValue;
+
+        IF searchValue IS NOT NULL AND searchValue != '' THEN
+            SET @searchValue = CONCAT('%', searchValue, '%');
+                EXECUTE final_query USING @searchValue, @searchValue, @limitValue, @offsetValue;
+        ELSE
+            EXECUTE final_query USING @limitValue, @offsetValue;
+        END IF;
+
+        DEALLOCATE PREPARE final_query;
+    END`);
+        });
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+    return knex.raw(`DROP PROCEDURE get_all_customer_list`)
+        .then(() => {
+            return knex.raw(`CREATE PROCEDURE get_all_customer_list(
+    IN searchValue VARCHAR(100), 
+    IN currentTimeValue DATE, 
+    IN limitValue INT, 
+    IN offsetValue INT,
+    IN orderByValue VARCHAR(50),
+    IN orderValue VARCHAR(10)
+
+) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+BEGIN
+    DECLARE sql_query TEXT;
+    
+        SET @sql_query = '
+            SELECT
+                users.id,
+                CONCAT(users.first_name, " ", users.last_name) AS name,
+                users.email,
+                COUNT(DISTINCT bookings.event_id) AS joinEvent,
+                COUNT(DISTINCT events.id) AS upcomingEvents,
+                COUNT(DISTINCT users_favourites.object_id) AS favouriteCount,
+                users.status,
+                users.user_image_relative_path AS image
+            ';
+
+        SET @sql_query = CONCAT(@sql_query, "
+            FROM users
+            LEFT JOIN users_bookings ON users_bookings.user_id = users.id AND users_bookings.booking_status = 1
+            LEFT JOIN bookings ON bookings.booking_id = users_bookings.booking_id
+            LEFT JOIN events ON events.id = bookings.event_id AND end_date >= ? 
+            LEFT JOIN users_favourites ON users_favourites.user_id = users.id AND object_type = 2
+
+            WHERE users.user_type = 1 AND users.is_default_user = 0 AND users.is_deleted = 0
+        ");
+    
+    IF searchValue IS NOT NULL AND searchValue != '' THEN
+        SET @sql_query = CONCAT(@sql_query, ' 
+            AND ( CONCAT(users.first_name, " ", users.last_name) LIKE ? OR users.email LIKE ? ) 
+        ');
+    END IF;
+
+    SET @sql_query = CONCAT(@sql_query, " GROUP BY users.id ORDER BY ", orderByValue, " ", orderValue, " LIMIT ? OFFSET ? ");
+
+    PREPARE final_query FROM @sql_query;
+    SET @currentTimeValue = currentTimeValue;
+    SET @limitValue = limitValue;
+    SET @offsetValue = offsetValue;
+
+    IF searchValue IS NOT NULL AND searchValue != '' THEN
+        SET @searchValue = CONCAT('%', searchValue, '%');
+            EXECUTE final_query USING  @currentTimeValue, @searchValue, @searchValue, @limitValue, @offsetValue;
+    ELSE
+        EXECUTE final_query USING @currentTimeValue, @limitValue, @offsetValue;
+    END IF;
+
+    DEALLOCATE PREPARE final_query;
+END`);
+        });
+};

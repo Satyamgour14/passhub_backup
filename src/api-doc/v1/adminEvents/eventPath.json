@@ -1,0 +1,577 @@
+{
+    "components": {
+        "admin-events": {
+            "summary": "Admin events",
+            "description": "This API is used for showing events.",
+            "tags": [
+                "adminEvents"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "pageNo",
+                    "description": "Enter page no.",
+                    "example": "1",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "search",
+                    "description": "Enter search value",
+                    "example": "",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "fundRelease",
+                    "description": "Enter fund release (1:yes, 0:No)",
+                    "example": "",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "startDate",
+                    "description": "Enter event start date (YYYY-MM-DD)",
+                    "example": "",
+                    "required": false,
+                    "schema": {
+                        "type": "date"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "endDate",
+                    "description": "Enter event end date (YYYY-MM-DD)",
+                    "example": "",
+                    "required": false,
+                    "schema": {
+                        "type": "date"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "eventStatus",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "0",
+                            "1"
+                        ]
+                    },
+                    "description": "Enter event status (0:drafted, 1:published)"
+                },
+                {
+                    "in": "query",
+                    "name": "organizerId",
+                    "description": "Enter organizer id",
+                    "example": "lejRej",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "type",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "0",
+                            "1"
+                        ]
+                    },
+                    "description": "Select event type (0: past, 1: upcoming)"
+                },
+                {
+                    "in": "query",
+                    "name": "orderBy",
+                    "description": "Enter orderBy column name (title, startDate(default), endDate, organizerName)",
+                    "example": "title",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "order",
+                    "description": "Select order type (ascending(default), descending)",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "asc",
+                            "desc"
+                        ]
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When events list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "eventCount": 1,
+                                            "loadMore": false,
+                                            "eventList": [
+                                                {
+                                                    "id": "lejRej",
+                                                    "eventName": "Fancy dress competion",
+                                                    "location": "Sayaji hotel",
+                                                    "minPrice": 150,
+                                                    "maxPrice": 250,
+                                                    "totalSales": 1750,
+                                                    "startDate": "2024-05-08",
+                                                    "endDate": "2024-05-14",
+                                                    "startAt": "11:00:00",
+                                                    "endAt": "15:30:00",
+                                                    "fundReleased": 0,
+                                                    "userName": "Abhi Jain",
+                                                    "currencySymbol": "$",
+                                                    "timeZone": "UTC +5:30",
+                                                    "coverImage": "https://passhubstorage.blob.core.windows.net/organizer-event-cover-images/6bq73rlvvz3fxo.webp?sv=2023-11-03&st=2024-05-07T05%3A51%3A41Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=aX2edDx%2Biw5O%2Bv3oC3bg30wPwKZp87BLvyer8cCOnOM%3D"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-events-details": {
+            "summary": "Admin event details",
+            "description": "This API is used for showing event details.",
+            "tags": [
+                "adminEvents"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "eventId",
+                    "description": "Enter event id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When event details displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "eventDetails": {
+                                                "id": "mbk5ez",
+                                                "coverImage": "https://passhubstorage.blob.core.windows.net/organizer-event-cover-images/6bq73rlvvz6ifv.webp?sv=2023-11-03&st=2024-05-07T05%3A54%3A04Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=RT3OZXl8OZ6rDmsjrZAcRFx4VQ84Ec6sw9W4JVOKX7o%3D",
+                                                "profileImage": "https://passhubstorage.blob.core.windows.net/organizer-profile-picture/6bq73rlvvz239b.webp?sv=2023-11-03&st=2024-05-07T05%3A50%3A38Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=QQ6UftIOFYRtp7gTvkf4aeX1WZzeymLzs1ud8lLufBY%3D",
+                                                "eventName": "Bangi jump competion",
+                                                "startDate": "2024-05-09",
+                                                "endDate": "2024-05-09",
+                                                "startAt": "11:00:00",
+                                                "endAt": "15:30:00",
+                                                "favouriteCount": 2,
+                                                "fundReleased": 1,
+                                                "organizationName": "Abhi organization service",
+                                                "bio": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+                                                "location": "Sayaji hotel",
+                                                "minPrice": 150,
+                                                "maxPrice": 250,
+                                                "currencySymbol": "$",
+                                                "timeZone": "UTC +5:30",
+                                                "totalSales": 1500
+                                            },
+                                            "tickets": [
+                                                {
+                                                    "ticketType": "VIP",
+                                                    "price": 250,
+                                                    "quantity": 50,
+                                                    "bookedQuantity": 3,
+                                                    "soldAmount": 750
+                                                },
+                                                {
+                                                    "ticketType": "Platinum",
+                                                    "price": 150,
+                                                    "quantity": 100,
+                                                    "bookedQuantity": 0,
+                                                    "soldAmount": 0
+                                                }
+                                            ],
+                                            "totalSoldAmount": 750
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Event not found",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 145
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-event-delete": {
+            "summary": "Admin event delete",
+            "description": "This API is used for delete event.",
+            "tags": [
+                "adminEvents"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "eventId",
+                    "description": "Enter event id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When event deleted successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Event not found",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 145
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-event-release-fund": {
+            "summary": "Admin event release fund",
+            "description": "This API is used for event release fund.",
+            "tags": [
+                "adminEvents"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "eventId",
+                    "description": "Enter event id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When event fund released successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Event not found",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 145
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

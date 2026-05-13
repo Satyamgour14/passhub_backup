@@ -1,0 +1,38 @@
+{
+  "id": "ff445520-c951-43ba-4980-24f6f6a03ea4",
+  "templateName": "fav-org-new-event",
+  "targetAppType": ["CUSTOMER"],
+  "v1": {
+    "sendMulticast": true,
+    "payload": {
+      "notificationImageUrl": "string",
+      "organizerId": "string",
+      "eventName": "string"
+    },
+    "clickAction": "EventDetailsScreen-id",
+    "templates": {
+      "en": {
+        "email": {
+          "subject": "New Event",
+          "body": "Hello, A new event {{eventName}} is created by your favourite organiser"
+        },
+        "sms": "New event, A new event {{eventName}} is created by your favourite organiser",
+        "push": {
+          "title": "New Event",
+          "body": "A new event {{eventName}} is created by your favourite organiser"
+        }
+      },
+      "am": {
+        "email": {
+          "subject": "አዲስ ክስተት",
+          "body": "ሰላም፣ አዲስ ክስተት {{eventName}} በሚወዱት አደራጅ ተፈጥሯል።"
+        },
+        "sms": "አዲስ ክስተት፣ አዲስ ክስተት {{eventName}} በሚወዱት አደራጅ ተፈጥሯል።",
+        "push": {
+          "title": "አዲስ ክስተት",
+          "body": "አዲስ ክስተት {{eventName}} በሚወዱት አደራጅ ተፈጥሯል።"
+        }
+      }
+    }
+  }
+}

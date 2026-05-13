@@ -1,0 +1,37 @@
+import { Router } from "express";
+import { auth } from "../auth/routes";
+import { customerEvent } from "../event/routes/customerIndex";
+import { organizerEvent } from "!/event/routes/organizerIndex";
+import { organizer } from "../organizer/routes";
+import { customer } from "../customer/routes";
+import { search } from "../search/routes";
+import { profile } from "../profile/routes";
+import { card } from "../customerCards/routes";
+import { admin } from "../admin/routes";
+import { setting } from "../settings/routes";
+import { organizerStaff } from "../organizerStaff/routes";
+import { customerBooking } from "../customer_booking/routes";
+import { customerTickets } from "../customerTickets/routes";
+import { scanner } from "../scanner/routes";
+import { cronJobs } from "../cronJobs/routes";
+import { notification } from "../notification/routes";
+
+const v1routes = new Router();
+v1routes.use("/", auth);
+v1routes.use("/", customerEvent);
+v1routes.use("/", organizerEvent);
+v1routes.use("/", organizer);
+v1routes.use("/", customer);
+v1routes.use("/", search);
+v1routes.use("/", profile);
+v1routes.use("/", card);
+v1routes.use("/", admin);
+v1routes.use("/", setting);
+v1routes.use("/", organizerStaff);
+v1routes.use("/", customerBooking);
+v1routes.use("/", customerTickets);
+v1routes.use("/", scanner);
+v1routes.use("/", cronJobs);
+v1routes.use("/", notification);
+
+export { v1routes };

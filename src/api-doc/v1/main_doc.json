@@ -1,0 +1,669 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "PassHub",
+        "description": "<strong>This is an api doc for passhub.</strong>",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "https://passhub-api.azurewebsites.net/v1",
+            "description": "Live server"
+        },
+        {
+            "url": "http://localhost:4200/v1",
+            "description": "Local server"
+        },
+        {
+            "url": "http://192.168.1.41:4200/v1",
+            "description": "Local server"
+        }
+    ],
+    "security": [
+        {
+            "ApiKeyAuth": []
+        },
+        {
+            "DeviceId": []
+        },
+        {
+            "DeviceType": []
+        },
+        {
+            "DeviceToken": []
+        },
+        {
+            "AccessToken": []
+        },
+        {
+            "RefreshToken": []
+        },
+        {
+            "Language": []
+        }
+    ],
+    "paths": {
+        "/customer/signUp": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/customer-signup"
+            }
+        },
+        "/customer/profile/{email}": {
+            "get": {
+                "$ref": "././auth/authPath.json#/components/get-customer-profile-image"
+            }
+        },
+        "/customer/login": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/customer-login"
+            }
+        },
+        "/customer/forgotPassword": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/customer-forgot-password"
+            }
+        },
+        "/customer/resetPassword": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/customer-reset-password"
+            }
+        },
+        "/organizer/signUp": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/organizer-signup"
+            }
+        },
+        "/organizer/profile/{email}": {
+            "get": {
+                "$ref": "././auth/authPath.json#/components/get-organizer-profile-image"
+            }
+        },
+        "/organizer/login": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/organizer-login"
+            }
+        },
+        "/organizer/forgotPassword": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/organizer-forgot-password"
+            }
+        },
+        "/organizer/resetPassword": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/organizer-reset-password"
+            }
+        },
+        "/organizer/events": {
+            "post": {
+                "$ref": "././events/eventPath.json#/components/create-event"
+            },
+            "get": {
+                "$ref": "././events/eventPath.json#/components/organizer-event-list"
+            }
+        },
+        "/organizer/events/{event_id}": {
+            "get": {
+                "$ref": "././events/eventPath.json#/components/organizer-event-details"
+            },
+            "put": {
+                "$ref": "././events/eventPath.json#/components/edit-event-details"
+            },
+            "delete": {
+                "$ref": "././events/eventPath.json#/components/delete-event"
+            }
+        },
+        "/customerFavourites": {
+            "put": {
+                "$ref": "././customer/customer.json#/components/change-favourite-status"
+            }
+        },
+        "/customer/favourite/events": {
+            "get": {
+                "$ref": "././customer/customer.json#/components/event-favourite-list"
+            }
+        },
+        "/customer/favourite/organizers": {
+            "get": {
+                "$ref": "././customer/customer.json#/components/organizer-favourite-list"
+            }
+        },
+        "/events/{event_id}": {
+            "get": {
+                "$ref": "././customerEvents/customerEvents.json#/components/customer-event-details"
+            }
+        },
+        "/events/{event_id}/tickets": {
+            "get": {
+                "$ref": "././customerEvents/customerEvents.json#/components/event-booking-tickets"
+            }
+        },
+        "/organizers/{organizer_id}": {
+            "get": {
+                "$ref": "././organizers/organizers.json#/components/organizer-details"
+            }
+        },
+        "/organizer/events/{event_id}/promote": {
+            "put": {
+                "$ref": "././events/eventPath.json#/components/promote-event"
+            }
+        },
+        "/organizer/events/{event_id}/clone": {
+            "post": {
+                "$ref": "././events/eventPath.json#/components/create-duplicate-event"
+            }
+        },
+        "/organizer/events/{event_id}/ticket/{ticket_id}": {
+            "put": {
+                "$ref": "././events/eventPath.json#/components/edit-ticket-details"
+            },
+            "delete": {
+                "$ref": "././events/eventPath.json#/components/delete-ticket"
+            }
+        },
+        "/organizer/events/{event_id}/ticket/{ticket_id}/ticketStatus": {
+            "put": {
+                "$ref": "././events/eventPath.json#/components/edit-ticket-status"
+            }
+        },
+        "/customer/profile/": {
+            "get": {
+                "$ref": "././profile/profilePath.json#/components/customer-profile-details"
+            }
+        },
+        "/customer/profile": {
+            "put": {
+                "$ref": "././profile/profilePath.json#/components/edit-customer-profile"
+            }
+        },
+        "/customer/profile/location": {
+            "put": {
+                "$ref": "././profile/profilePath.json#/components/update-customer-location"
+            }
+        },
+        "/customer/activitiesCount/": {
+            "get": {
+                "$ref": "././profile/profilePath.json#/components/customer-activities-counts"
+            }
+        },
+        "/customer/profile/linkAccount": {
+            "post": {
+                "$ref": "././profile/profilePath.json#/components/customer-link-social-account"
+            }
+        },
+        "/customer/linkedAccount/": {
+            "get": {
+                "$ref": "././profile/profilePath.json#/components/get-customer-linked-accounts"
+            }
+        },
+        "/customer/deleteAccount": {
+            "delete": {
+                "$ref": "././profile/profilePath.json#/components/delete-customer-account"
+            }
+        },
+        "/organizer/profile": {
+            "get": {
+                "$ref": "././profile/profilePath.json#/components/get-organizer-profile"
+            },
+            "put": {
+                "$ref": "././profile/profilePath.json#/components/edit-organizer-profile"
+            }
+        },
+        "/organizer/activitiesCount/": {
+            "get": {
+                "$ref": "././profile/profilePath.json#/components/organizer-activities-counts"
+            }
+        },
+        "/organizer/profile/linkAccount": {
+            "post": {
+                "$ref": "././profile/profilePath.json#/components/organizer-link-social-account"
+            }
+        },
+        "/organizer/linkedAccount/": {
+            "get": {
+                "$ref": "././profile/profilePath.json#/components/get-organizer-linked-accounts"
+            }
+        },
+        "/organizer/deleteAccount": {
+            "delete": {
+                "$ref": "././profile/profilePath.json#/components/delete-organizer-account"
+            }
+        },
+        "/cards/customer": {
+            "post": {
+                "$ref": "././customerCards/customerCards.json#/components/customer-cards"
+            }
+        },
+        "/cards/customer/": {
+            "get": {
+                "$ref": "././customerCards/customerCards.json#/components/customer-cards-list"
+            }
+        },
+        "/cards/customer/{card_id}": {
+            "delete": {
+                "$ref": "././customerCards/customerCards.json#/components/customer-cards-delete"
+            },
+            "put": {
+                "$ref": "././customerCards/customerCards.json#/components/customer-cards-update"
+            }
+        },
+        "/scanner/signup": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/scanner-signup"
+            }
+        },
+        "/scanner/profile/{email}": {
+            "get": {
+                "$ref": "././auth/authPath.json#/components/get-scanner-profile-image"
+            }
+        },
+        "/scanner/login": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/scanner-login"
+            }
+        },
+        "/scanner/forgotPassword": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/scanner-forgot-password"
+            }
+        },
+        "/scanner/resetPassword": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/scanner-reset-password"
+            }
+        },
+        "/setting/changePassword": {
+            "post": {
+                "$ref": "././settings/settingPath.json#/components/change-password"
+            }
+        },
+        "/support/suggestImprovement": {
+            "post": {
+                "$ref": "././settings/settingPath.json#/components/suggest-improvement"
+            }
+        },
+        
+        "/support": {
+            "post": {
+                "$ref": "././settings/settingPath.json#/components/support"
+            }
+        },
+        
+        "/scanner/profile/": {
+            "get": {
+                "$ref": "././profile/profilePath.json#/components/scanner-profile-details"
+            }
+        },
+       
+        
+        "/search/organizers": {
+            "get": {
+                "$ref": "././search/search.json#/components/search-organizers"
+            }
+        },
+        "/search/events": {
+            "get": {
+                "$ref": "././search/search.json#/components/search-events"
+            }
+        },
+        "/home": {
+            "get": {
+                "$ref": "././customerEvents/customerEvents.json#/components/home-events"
+            }
+        },
+        "/admin/login": {
+            "post": {
+                "$ref": "././admin/authPath.json#/components/admin-login"
+            }
+        },
+        "/admin/signup": {
+            "post": {
+                "$ref": "././admin/authPath.json#/components/admin-signup"
+            }
+        },
+        "/admin/logout": {
+            "get": {
+                "$ref": "././admin/authPath.json#/components/admin-logout"
+            }
+        },
+        "/admin/forgotPassword": {
+            "post": {
+                "$ref": "././admin/authPath.json#/components/forgot-password"
+            }
+        },
+        "/admin/resetPassword": {
+            "post": {
+                "$ref": "././admin/authPath.json#/components/reset-password"
+            }
+        },
+        "/admin/changePassword": {
+            "post": {
+                "$ref": "././admin/adminPath.json#/components/change-password"
+            }
+        },
+        "/admin/statistics": {
+            "get": {
+                "$ref": "././admin/adminPath.json#/components/admin-statistics"
+            }
+        },
+        "/admin/userManagement": {
+            "post": {
+                "$ref": "././admin/userManagementPath.json#/components/add-user-management"
+            },
+            "get": {
+                "$ref": "././admin/userManagementPath.json#/components/admin-userManagement"
+            }
+        },
+        "/admin/userManagement/{adminId}": {
+            "put": {
+                "$ref": "././admin/userManagementPath.json#/components/change-userManagement-role"
+            }
+        },
+        "/admin/events": {
+            "get": {
+                "$ref": "././adminEvents/eventPath.json#/components/admin-events"
+            }
+        },
+        "/admin/events/{eventId}": {
+            "get": {
+                "$ref": "././adminEvents/eventPath.json#/components/admin-events-details"
+            }
+        },
+        "/admin/event/{eventId}": {
+            "delete": {
+                "$ref": "././adminEvents/eventPath.json#/components/admin-event-delete"
+            }
+        },
+        "/admin/event/{eventId}/releaseFund": {
+            "put": {
+                "$ref": "././adminEvents/eventPath.json#/components/admin-event-release-fund"
+            }
+        },
+        "/admin/content/termsAndConditions/{app_type}/{language}": {
+            "get": {
+                "$ref": "././adminContent/contentPath.json#/components/terms-and-condition"
+            }
+        },
+        "/admin/content/privacyPolicy/{app_type}/{language}": {
+            "get": {
+                "$ref": "././adminContent/contentPath.json#/components/privacy-policy"
+            }
+        },
+        "/admin/content/aboutUs/{app_type}/{language}": {
+            "get": {
+                "$ref": "././adminContent/contentPath.json#/components/about-us"
+            }
+        },
+        "/admin/content/termsAndConditions": {
+            "post": {
+                "$ref": "././adminContent/contentPath.json#/components/update-terms-and-condition"
+            }
+        },
+        "/admin/content/privacyPolicy": {
+            "post": {
+                "$ref": "././adminContent/contentPath.json#/components/update-privacy-policy"
+            }
+        },
+        "/admin/content/aboutUs": {
+            "post": {
+                "$ref": "././adminContent/contentPath.json#/components/update-about-us"
+            }
+        },
+        "/admin/organizers": {
+            "get": {
+                "$ref": "././adminOrganizer/organizerPath.json#/components/admin-organizers"
+            }
+        },
+        "/admin/organizer/{organizerId}": {
+            "get": {
+                "$ref": "././adminOrganizer/organizerPath.json#/components/admin-organizer-details"
+            }
+        },
+        "/admin/organizer/{organizerId}/favourites": {
+            "get": {
+                "$ref": "././adminOrganizer/organizerPath.json#/components/admin-organizer-favourites"
+            }
+        },
+        "/admin/organizer/{organizerId}/transactions": {
+            "get": {
+                "$ref": "././adminOrganizer/organizerPath.json#/components/admin-organizer-transactions"
+            }
+        },
+        "/admin/organizer/{organizerId}/staff": {
+            "get": {
+                "$ref": "././adminOrganizer/organizerPath.json#/components/admin-organizer-staff"
+            }
+        },
+        "/admin/organizer/{organizerId}/changeActiveStatus": {
+            "put": {
+                "$ref": "././adminOrganizer/organizerPath.json#/components/admin-organizer-status"
+            }
+        },
+        "/admin/customers": {
+            "get": {
+                "$ref": "././adminCustomer/customerPath.json#/components/admin-customers"
+            }
+        },
+        "/admin/customer/{customerId}": {
+            "get": {
+                "$ref": "././adminCustomer/customerPath.json#/components/admin-customer-details"
+            }
+        },
+        "/admin/customer/{customerId}/events": {
+            "get": {
+                "$ref": "././adminCustomer/customerPath.json#/components/admin-customer-events-list"
+            }
+        },
+        "/admin/customer/{customerId}/favoruites": {
+            "get": {
+                "$ref": "././adminCustomer/customerPath.json#/components/admin-customer-favourites-list"
+            }
+        },
+        "/admin/customer/{customerId}/changeActiveStatus": {
+            "put": {
+                "$ref": "././adminCustomer/customerPath.json#/components/admin-customer-changeActiveStatus"
+            }
+        },
+        "/organizer/staff": {
+            "post": {
+                "$ref": "././staff/staffPath.json#/components/add-staff"
+            },
+            "get": {
+                "$ref": "././staff/staffPath.json#/components/staff-list"
+            }
+        },
+        "/organizer/staff/{staff_id}": {
+            "delete": {
+                "$ref": "././staff/staffPath.json#/components/delete-staff"
+            },
+            "put": {
+                "$ref": "././staff/staffPath.json#/components/change-staff-role"
+            }
+        },
+        
+        
+        "/setting/notificationStatus": {
+            "put": {
+                "$ref": "././settings/settingPath.json#/components/change-notification-status"
+            }
+        },
+        "/setting/changeLanguage": {
+            "put": {
+                "$ref": "././settings/settingPath.json#/components/change-language"
+            }
+        },
+        "/bookings/customer/tickets": {
+            "post": {
+                "$ref": "././customerBooking/customerBooking.json#/components/add-tickets-booking"
+            }
+        },
+        "/bookings/customer/tickets/{bookingId}": {
+            "delete": {
+                "$ref": "././customerBooking/customerBooking.json#/components/delete-pending-tickets-booking"
+            }
+        },
+        "/bookings/initiatePayment": {
+            "post": {
+                "$ref": "././customerBooking/customerBooking.json#/components/create-payment-intent"
+            }
+        },
+        "/bookings": {
+            "post": {
+                "$ref": "././customerBooking/customerBooking.json#/components/confirm-bookings"
+            }
+        },
+        "/bookings/paymentBreakdown": {
+            "get": {
+                "$ref": "././customerBooking/customerBooking.json#/components/get-payment-breakdown"
+            }
+        },
+        "/tickets": {
+            "get": {
+                "$ref": "././customerTickets/customerTickets.json#/components/ticket-list"
+            }
+        },
+        "/tickets/{booking_id}": {
+            "get": {
+                "$ref": "././customerTickets/customerTickets.json#/components/customer-ticket-details"
+            }
+        },
+        "/tickets/share": {
+            "post": {
+                "$ref": "././customerTickets/customerTickets.json#/components/customer-share-tickets"
+            }
+        },
+        "/scanner/checkIn": {
+            "put": {
+                "$ref": "././scanner/scannerPath.json#/components/scanned-qr-code"
+            }
+        },
+        "/constants": {
+            "get": {
+                "$ref": "././settings/settingPath.json#/components/constants-data"
+            }
+        },
+        "/currency": {
+            "get": {
+                "$ref": "././settings/settingPath.json#/components/get-currency-list"
+            }
+        },
+        "/scanner/sellTickets": {
+            "post": {
+                "$ref": "././scanner/scannerPath.json#/components/sell-tickets"
+            }
+        },
+        "/organizer/events/{event_id}/dashboard": {
+            "get": {
+                "$ref": "././events/eventPath.json#/components/get-event-dashboard-details"
+            }
+        },
+        "/organizer/events/{event_id}/ticket": {
+            "post": {
+                "$ref": "././events/eventPath.json#/components/add-ticket"
+            }
+        },
+        "/events/{event_id}/feedbacks": {
+            "post": {
+                "$ref": "././customerEvents/customerEvents.json#/components/event-feedback"
+            }
+        },
+        "/refreshToken": {
+            "get": {
+                "$ref": "././auth/authPath.json#/components/refresh-token"
+            }
+        },
+        "/validateStaffSecretCode/{secret_code}": {
+            "get": {
+                "$ref": "././auth/authPath.json#/components/validate-staff-secret-code"
+            }
+        },
+        "/logout": {
+            "post": {
+                "$ref": "././auth/authPath.json#/components/logout"
+            }
+        },
+        "/organizer/events/{event_id}/tickets": {
+            "get": {
+                "$ref": "././events/eventPath.json#/components/scanner-ticket-list"
+            }
+        },
+        "/scanner/events": {
+            "get": {
+                "$ref": "././scanner/scannerPath.json#/components/scanner-event-list"
+            }
+        },
+        "/privacyPolicy" :{
+            "get": {
+                "$ref": "././settings/settingPath.json#/components/fetch-privacy-policy"
+            }
+        },
+        "/termAndCondition" :{
+            "get": {
+                "$ref": "././settings/settingPath.json#/components/fetch-term-condition"
+            }
+        },
+        "/aboutUs" :{
+            "get": {
+                "$ref": "././settings/settingPath.json#/components/fetch-about-us"
+            }
+        },
+        "/notifications": {
+            "get": {
+                "$ref": "././notification/notification.json#/components/fetch-notification-list"
+            }
+        },
+        "/notifications/read": {
+            "put": {
+                "$ref": "././notification/notification.json#/components/update-notification-read-status"
+            }
+        }
+    },
+    "tags": {
+        "$ref": "././global_common_components.json"
+    },
+    "components": {
+        "securitySchemes": {
+            "ApiKeyAuth": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "api-key",
+                "description": "Example value: yO0KXuD3lfH8/fR0zyfh4R6?xg-T6F8pcU5SHBbTRdqwPWsDkBkv=4pQy91ZnCUGyK6LrrK=LFXJd!6!hR3QB!k?N"
+            },
+            "DeviceId": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "device-id",
+                "description": "Example value: 12345"
+            },
+            "DeviceType": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "device-type",
+                "description": "Example value: (1:Android, 2:iOS, 3:Web)"
+            },
+            "DeviceToken": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "device-token",
+                "description": "Example value: abcxyz"
+            },
+            "Language": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "language",
+                "description": "Example value: (en:english, am:amharic)"
+            },
+            "AccessToken": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "access-token",
+                "description": "Example value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoicGVuUmU3IiwidXNlcl90eXBlIjoxLCJkZXZpY2VfaWQiOiIxMjM0NSIsImlhdCI6MTY5Mjk1NzU0OSwiZXhwIjoxNzAwNzMzNTQ5fQ.DRAjAPv6V0VpNJav78IvoBZb8uhIklyoRcgXSQnx06o"
+            },
+            "RefreshToken": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "refresh-token",
+                "description": "(Required only for refreshToken api)Example value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoicGVuUmU3IiwiZGV2aWNlX2lkIjoiMTIzNDUiLCJpYXQiOjE2OTI5NTc1NDksImV4cCI6MTcwMDczMzU0OX0.fWr0JA-wlMsgJQG2ucKjyiRp4z92S9UfQgSO1lnVMeE"
+            }
+        }
+    }
+}

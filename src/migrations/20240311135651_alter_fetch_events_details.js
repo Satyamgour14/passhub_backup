@@ -1,0 +1,26 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+
+    return knex.raw(`DROP PROCEDURE IF EXISTS fetch_events_details`)
+        .then(() => {
+            return knex.raw(
+                `CREATE PROCEDURE fetch_events_details(IN eventId INT) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER select events.id as event_id, events.organizer_id, event_name, events.description, DATE_FORMAT(events.start_date, "%Y-%m-%d") as start_date, DATE_FORMAT(events.end_date, "%Y-%m-%d") as end_date, start_at, end_at, events.address, event_type, events.currency_id, min(events_tickets.price) as min_price, max(events_tickets.price) as max_price, organization.organization_name, (CASE WHEN object_id IS NOT NULL THEN 1 ELSE 0 END) AS favourite_status, events.cover_image, users.user_image_relative_path AS organizer_image, users.first_name, users.last_name, view_count from events left join events_tickets on events_tickets.event_id = events.id left join organization on organization.organizer_id = events.organizer_id left join users_favourites on users_favourites.object_id = events.id left join users on users.id = events.organizer_id where events.id = eventId limit 1`
+            );
+        });
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+    return knex.raw(`DROP PROCEDURE fetch_events_details`)
+    .then(() => {
+        return knex.raw(
+            `CREATE PROCEDURE fetch_events_details(IN eventId INT) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER select events.id as event_id, events.organizer_id, event_name, events.description, DATE_FORMAT(events.start_date, "%Y-%m-%d") as start_date, DATE_FORMAT(events.end_date, "%Y-%m-%d") as end_date, start_at, end_at, events.address, event_type, min(events_tickets.price) as min_price, max(events_tickets.price) as max_price, organization.organization_name, (CASE WHEN object_id IS NOT NULL THEN 1 ELSE 0 END) AS favourite_status, events.cover_image, users.user_image_relative_path AS organizer_image, users.first_name, users.last_name, view_count from events left join events_tickets on events_tickets.event_id = events.id left join organization on organization.organizer_id = events.organizer_id left join users_favourites on users_favourites.object_id = events.id left join users on users.id = events.organizer_id where events.id = eventId limit 1`
+        );
+    });
+};

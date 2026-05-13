@@ -1,0 +1,492 @@
+{
+    "components": {
+        "add-staff": {
+            "summary": "Add new staff",
+            "description": "This API use for invite new staff",
+            "tags": [
+                "Staff"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "name",
+                                "email",
+                                "user_role"
+                            ],
+                            "properties": {
+                                "user_image": {
+                                    "type": "string",
+                                    "format": "binary"
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "description": "Enter staff member name",
+                                    "example": "stive smith"
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter staff email address",
+                                    "example": "smith.scanner@gmail.com"
+                                },
+                                "user_role": {
+                                    "type": "integer",
+                                    "description": "User role(1:scanner, 2:event manager, 3, organizer)",
+                                    "enum": [
+                                        1, 2, 3
+                                    ],
+                                    "example": "1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When staff created successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                           "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "staff-list": {
+            "summary": "Organizer staff list",
+            "description": "This API use to get staff list",
+            "tags": [
+                "Staff"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "required": true,
+                    "description": "page no",
+                    "schema": {
+                        "type": "integer",
+                        "example": 1
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "search",
+                    "description": "Enter staff name or email",
+                    "schema": {
+                        "type": "string",
+                        "example": ""
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When list fetch successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "staffCount": 8,
+                                            "loadMore": false,
+                                            "staffList": [
+                                                {
+                                                    "staff_id": "nel5aK",
+                                                    "invited_name": "Devide",
+                                                    "invited_email": "devide@mailinator.com",
+                                                    "role": 1,
+                                                    "signup_status": 1,
+                                                    "user_id": "nel5aK",
+                                                    "first_name": "devide",
+                                                    "last_name": "warner",
+                                                    "user_email": "devide@mailinator.com",
+                                                    "user_image": "https://passhubstorage.blob.core.windows.net/organizer-profile-picture/31atc1fnhlr99a26g.webp?sv=2023-11-03&st=2024-01-11T13%3A39%3A11Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=G9AdC2YSprZ%2FEvLOf4vI1CnmBsfweGhghqi%2BpGnzbLw%3D"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                           "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "delete-staff": {
+            "summary": "Delete staff",
+            "description": "This API use for delete staff.",
+            "tags": [
+                "Staff"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "staff_id",
+                    "required": true,
+                    "description": "staff_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": ""
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Staff deleted successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                           "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-staff-role": {
+            "summary": "Change staff role",
+            "description": "This API use to change staff role.",
+            "tags": [
+                "Staff"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "staff_id",
+                    "required": true,
+                    "description": "Enter staff id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "user_role"
+                            ],
+                            "properties": {
+                                "user_role": {
+                                    "type": "integer",
+                                    "description": "User role(1:scanner, 2:event manager, 3, organizer)",
+                                    "enum": [
+                                        1, 2, 3
+                                    ],
+                                    "example": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When staff role changed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                           "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

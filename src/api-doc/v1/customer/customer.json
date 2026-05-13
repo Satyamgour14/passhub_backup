@@ -1,0 +1,472 @@
+{
+    "components": {
+        "change-favourite-status": {
+            "summary": "Change favourite status",
+            "description": "This API used to change event/organizer favourite status.",
+            "tags": [
+                "Customer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "object_id",
+                                "object_type",
+                                "action_type"
+                            ],
+                            "properties": {
+                                "object_id": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 10,
+                                    "errorMessage": {
+                                        "type": "AJV_OBJECT_ID_TYPE_ERROR",
+                                        "minLength": "AJV_OBJECT_ID_REQUIRED",
+                                        "maxLength": "AJV_OBJECT_ID_MAXIMUM"
+                                    },
+                                    "description": "Enter event/organizer id."
+                                },
+                                "object_type": {
+                                    "type": "number",
+                                    "enum": [
+                                        "1",
+                                        "2"
+                                    ],
+                                    "errorMessage": {
+                                        "type": "AJV_OBJECT_TYPE_ERROR",
+                                        "enum": "AJV_OBJECT_TYPE_REQUIRED"
+                                    },
+                                    "description": "Select 1:Event or 2:Organizer"
+                                },
+                                "action_type": {
+                                    "type": "number",
+                                    "enum": [
+                                        "0",
+                                        "1"
+                                    ],
+                                    "description": "Select 0:Unfavourite or 1:Favourite"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When change event/organizer favourite status successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 158
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 159
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "event-favourite-list": {
+            "summary": "Event favourite list",
+            "description": "This API used to displayed event favourite list.",
+            "tags": [
+                "Customer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When events favourite list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "loadMore": false,
+                                            "event_list": [
+                                                {
+                                                    "event_id": "lejRej",
+                                                    "event_name": "Sattu Club New",
+                                                    "event_type": 1,
+                                                    "start_date": "2023-09-14",
+                                                    "end_date": "2023-09-15",
+                                                    "address": "Bicholi Mardana, Indore",
+                                                    "favourite_status": 1,
+                                                    "min_price": 100,
+                                                    "max_price": 500,
+                                                    "cover_image": "http://localhost:4200/uploads/organizer/event_cover_images/31auc7emlmhevw91.webp"
+                                                },
+                                                {
+                                                    "event_id": "mbk5ez",
+                                                    "event_name": "Big show events",
+                                                    "event_type": 1,
+                                                    "start_date": "2023-09-16",
+                                                    "end_date": "2023-09-16",
+                                                    "address": "Vijay Nagar, Indore",
+                                                    "favourite_status": 1,
+                                                    "min_price": 100,
+                                                    "max_price": 500,
+                                                    "cover_image": "http://localhost:4200/uploads/organizer/event_cover_images/31auc7emlmhf8o63.webp"
+                                                },
+                                                {
+                                                    "event_id": "vbmOeY",
+                                                    "event_name": "Big events clubs",
+                                                    "event_type": 1,
+                                                    "start_date": "2023-09-18",
+                                                    "end_date": "2023-09-19",
+                                                    "address": "Vijay Nagar, Indore",
+                                                    "favourite_status": 1,
+                                                    "min_price": 100,
+                                                    "max_price": 500,
+                                                    "cover_image": "http://localhost:4200/uploads/organizer/event_cover_images/31auc8kwlmhh0ixw.webp"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "organizer-favourite-list": {
+            "summary": "Organizer favourite list",
+            "description": "This API used to displayed organizers favourite list.",
+            "tags": [
+                "Customer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizers favourite list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "loadMore": false,
+                                            "organizer_list": [
+                                                {
+                                                    "organizer_id": "xbojag",
+                                                    "first_name": "Raj",
+                                                    "last_name": "Choudhary",
+                                                    "organization_name": "Raj organization club",
+                                                    "favourite_status": 1,
+                                                    "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt234iz.webp"
+                                                },
+                                                {
+                                                    "organizer_id": "mep2bM",
+                                                    "first_name": "Abhilash",
+                                                    "last_name": "Singh",
+                                                    "organization_name": "Abhilash organization club",
+                                                    "favourite_status": 1,
+                                                    "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt2687u.webp"
+                                                },
+                                                {
+                                                    "organizer_id": "penRe7",
+                                                    "first_name": "Ankur",
+                                                    "last_name": "Mishra",
+                                                    "organization_name": "ankur_organization",
+                                                    "favourite_status": 1,
+                                                    "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucb6xlmrhx6mm.webp"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

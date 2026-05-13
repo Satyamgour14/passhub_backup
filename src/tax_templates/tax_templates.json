@@ -1,0 +1,14 @@
+{
+    "vat": {
+        "title": {
+            "en": "VAT",
+            "am": "ቫት"
+        }
+    },
+    "sales": {
+        "title": {
+            "en": "Sales Tax",
+            "am": "የሽያጭ ግብር"
+        }
+    }
+}

@@ -1,0 +1,2650 @@
+{
+    "components": {
+        "create-event": {
+            "summary": "create new event",
+            "description": "This API use for create new event",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "cover_image",
+                                "event_name",
+                                "start_date",
+                                "end_date",
+                                "start_at",
+                                "end_at",
+                                "address",
+                                "countryCode",
+                                "stateCode",
+                                "latitude",
+                                "longitude",
+                                "description",
+                                "event_type",
+                                "status",
+                                "currency_id",
+                                "time_zone",
+                                "tickets"
+                            ],
+                            "properties": {
+                                "cover_image": {
+                                    "type": "string",
+                                    "format": "binary"
+                                },
+                                "event_name": {
+                                    "type": "string",
+                                    "description": "Enter event name (min-length-2, max-langth-100)",
+                                    "example": "Basket of Gold Events"
+                                },
+                                "start_date": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "Enter event start date in YYYY-MM-DD format",
+                                    "example": "2023-09-05"
+                                },
+                                "end_date": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "Enter event end date in YYYY-MM-DD format",
+                                    "example": "2023-09-10"
+                                },
+                                "start_at": {
+                                    "type": "string",
+                                    "format": "time",
+                                    "description": "Enter event start time hh:mm:ss format",
+                                    "example": "11:00:00"
+                                },
+                                "end_at": {
+                                    "type": "string",
+                                    "format": "time",
+                                    "description": "Enter event end time hh:mm:ss format",
+                                    "example": "15:30:00"
+                                },
+                                "address": {
+                                    "type": "string",
+                                    "description": "Enter event address (min-length-2, max-langth-250)",
+                                    "example": " 1600 Amphitheatre Parkway, Mountain View, California, United States, 94043"
+                                },
+                                "countryCode": {
+                                    "type": "string",
+                                    "description": "Enter country code (min-length-2, max-langth-10)",
+                                    "example": "US"
+                                },
+                                "stateCode": {
+                                    "type": "string",
+                                    "description": "Enter country code (min-length-2, max-langth-10)",
+                                    "example": "CA"
+                                },
+                                "latitude": {
+                                    "type": "number",
+                                    "description": "Enter event latitude",
+                                    "example": 37.4220656
+                                },
+                                "longitude": {
+                                    "type": "number",
+                                    "description": "Enter event longitude",
+                                    "example": -122.0840897
+                                },
+                                "description": {
+                                    "type": "string",
+                                    "description": "Enter event description (min-length-2, max-langth-500)",
+                                    "example": "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+                                },
+                                "event_type": {
+                                    "type": "integer",
+                                    "description": "Event type(0:free, 1:paid)",
+                                    "enum": [
+                                        0,
+                                        1
+                                    ],
+                                    "example": "1"
+                                },
+                                "status": {
+                                    "type": "integer",
+                                    "description": "Event status(0:drafted, 1:published)",
+                                    "enum": [
+                                        0,
+                                        1
+                                    ],
+                                    "example": "1"
+                                },
+                                "currency_id": {
+                                    "type": "integer",
+                                    "description": "Event type(1:USD, 2:ETB)",
+                                    "example": "1"
+                                },
+                                "time_zone": {
+                                    "type": "string",
+                                    "description": "Enter event time zone (max-langth-100)",
+                                    "example": "UTC +5:30"
+                                },
+                                "tickets": {
+                                    "type": "object",
+                                    "example": [
+                                        {
+                                            "ticket_type": "VIP",
+                                            "price": 250,
+                                            "ticket_description": "VIP ticket includes front-row seating and backstage access.",
+                                            "quantity": 50,
+                                            "max_ticket_per_person": 5
+                                        },
+                                        {
+                                            "ticket_type": "Platinum",
+                                            "price": 150,
+                                            "ticket_description": "Platinum ticket includes premium seating and a souvenir gift.",
+                                            "quantity": 100,
+                                            "max_ticket_per_person": 10
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When event created successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "example": "success"
+                                    },
+                                    "status_code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Event create successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event start date should be grater than current date."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event end date should be grater than event start date."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You can upload only single image."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Image must have extention jpg, jpeg, gif, png, eps, raw, bmp, tiff, webp"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Image size should be less then 10Mb"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event end time should be grater then event start time"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event start time should be in hh:mm:ss format."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Please select valid event type."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Tickets should be in JSON format."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "The ticket type length must be between 2 and 30 characters."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Please enter valid ticket price."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "The ticket description length must be between 2 and 100 characters."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Please enter valid ticket quantity."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You are not allowed to create events."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "This event name already in use, please use other name."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Per person ticket purchase max quantity should be less then total ticket quantity."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "status": {
+                                                "type": "string",
+                                                "example": "fail"
+                                            },
+                                            "status_code": {
+                                                "type": "number",
+                                                "example": 400
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Please enter per person ticket purchase max quantity."
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "example": "fail"
+                                    },
+                                    "status_code": {
+                                        "type": "number",
+                                        "example": 403
+                                    },
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": ""
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "example": "fail"
+                                    },
+                                    "status_code": {
+                                        "type": "number",
+                                        "example": 401
+                                    },
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": ""
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "organizer-event-list": {
+            "summary": "Organizer event list",
+            "description": "This API use to get draft, upcoming, past & live event list",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "required": true,
+                    "description": "page no",
+                    "schema": {
+                        "type": "integer",
+                        "example": 0
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "fetchEventType",
+                    "required": true,
+                    "description": "(0:draft, 1:upcoming, 2:past, 3:live)",
+                    "schema": {
+                        "type": "integer",
+                        "enum": [
+                            0,
+                            1,
+                            2,
+                            3
+                        ],
+                        "example": 1
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "search",
+                    "description": "search by event name",
+                    "schema": {
+                        "type": "string",
+                        "example": ""
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When list fetch successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Event list fetch successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "eventCount": 1,
+                                            "loadMore": false,
+                                            "eventList": [
+                                                {
+                                                    "event_id": "lejRej",
+                                                    "event_name": "third 3 event",
+                                                    "address": "Lorem Ipsum is simply dummy text of the printing and typesetti",
+                                                    "event_type": "Free",
+                                                    "cover_image": "http://localhost:4200/uploads/organizer/event_cover_images/31atcao5ll3dmkfz.webp",
+                                                    "time_zone": "UTC +5:00",
+                                                    "start_date": "2023-08-01",
+                                                    "end_date": "2023-08-05",
+                                                    "currency_id": 1,
+                                                    "min_price": null,
+                                                    "max_price": null,
+                                                    "booked_tickets": 100,
+                                                    "remaining_quantity": 250,
+                                                    "created_by": "John mark",
+                                                    "favourite_status": 0
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'status'."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Please select valide fetch event type."
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "edit-event-details": {
+            "summary": "Edit event details",
+            "description": "This API use for edit event",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "event_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "event_name",
+                                "start_date",
+                                "end_date",
+                                "start_at",
+                                "end_at",
+                                "address",
+                                "latitude",
+                                "longitude",
+                                "description",
+                                "time_zone",
+                                "currency_id"
+                            ],
+                            "properties": {
+                                "cover_image": {
+                                    "type": "string",
+                                    "format": "binary"
+                                },
+                                "event_name": {
+                                    "type": "string",
+                                    "description": "Enter event name (min-length-2, max-langth-100)",
+                                    "example": "Basket of Gold Events"
+                                },
+                                "start_date": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "Enter event start date in YYYY-MM-DD format",
+                                    "example": "2024-02-20"
+                                },
+                                "end_date": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "Enter event end date in YYYY-MM-DD format",
+                                    "example": "2024-02-22"
+                                },
+                                "start_at": {
+                                    "type": "string",
+                                    "format": "time",
+                                    "description": "Enter event start time hh:mm:ss format",
+                                    "example": "11:00:00"
+                                },
+                                "end_at": {
+                                    "type": "string",
+                                    "format": "time",
+                                    "description": "Enter event end time hh:mm:ss format",
+                                    "example": "15:30:00"
+                                },
+                                "time_zone": {
+                                    "type": "string",
+                                    "description": "Enter event time zone (max-langth-100)",
+                                    "example": "UTC +5:30"
+                                },
+                                "currency_id": {
+                                    "type": "integer",
+                                    "description": "Event type(1:USD, 2:ETB)",
+                                    "example": "1"
+                                },
+                                "address": {
+                                    "type": "string",
+                                    "description": "Enter event address (min-length-2, max-langth-250)",
+                                    "example": " 502, 503 & 504 Krishna Tower, Main Rd, above ICICI Bank, Pipliyahana, Indore, Madhya Pradesh 452016"
+                                },
+                                "latitude": {
+                                    "type": "number",
+                                    "description": "Enter event latitude",
+                                    "example": 22.7060624
+                                },
+                                "longitude": {
+                                    "type": "number",
+                                    "description": "Enter event longitude",
+                                    "example": 75.8469697
+                                },
+                                "description": {
+                                    "type": "string",
+                                    "description": "Enter event description (min-length-2, max-langth-500)",
+                                    "example": "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When event updated successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Event updated successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event start date should be grater than current date."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event end date should be grater than event start date."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You can upload only single image."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Image must have extention jpg, jpeg, gif, png, eps, raw, bmp, tiff, webp"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Image size should be less then 10Mb"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event end time should be grater then event start time"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "The ticket description length must be between 2 and 100 characters."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "This event name already in use, please use other name."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid ticket data received."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You don't have permission to edit this event."
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "promote-event": {
+            "summary": "Promote events",
+            "description": "This API use for promote event.",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "event_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When event promoted successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Event promoted successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event start date has expired. Please update the event."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event already promoted."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You don't have permission to promote this event."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'event_id'"
+                                            },
+                                            "data": {
+                                                "fields": {
+                                                    "": [
+                                                        "Must have required property 'event_id'"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "delete-event": {
+            "summary": "Delete events",
+            "description": "This API use for delete event.",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "event_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": ""
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Event deleted successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Event deleted successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event already deleted."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Only draft events can be deleted."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You don't have permission to delete this event."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'event_id'"
+                                            },
+                                            "data": {
+                                                "fields": {
+                                                    "": [
+                                                        "Must have required property 'event_id'"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event is running these days. So you can't delete this event."
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "404": {
+                    "description": "when enter wrong event id.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Event not found."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "organizer-event-details": {
+            "summary": "get event details with event tickets",
+            "description": "This API use for fetch getting event details with event tickets",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "event_id (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When event details fetch successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Event fetch successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "cover_image": "https://passhubstorage.blob.core.windows.net/organizer-event-cover-images/2ccalazlqnlucffpll.webp?sv=2023-11-03&st=2024-03-29T08%3A54%3A03Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=vw%2FUObbIraJLYgk4gyQ5x1%2FwA6Ns66Rwfl8yWXGLl6k%3D",
+                                            "event_id": "lejRej",
+                                            "event_name": "Basket of Gold Events",
+                                            "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+                                            "status": 1,
+                                            "is_deleted": 0,
+                                            "address": " 501-504, Fifth Floor, Krishna Tower, Pipliyahana Rd, above ICICI Bank, opposite Scheme No. 140, Brajeshwari Extension, Greater Brajeshwari, Indore, Madhya Pradesh 452016",
+                                            "latitude": 28.466677,
+                                            "longitude": 77.510048,
+                                            "start_at": "11:00:00",
+                                            "end_at": "15:30:00",
+                                            "time_zone": "UTC +5:30",
+                                            "event_type": 1,
+                                            "fund_released": 0,
+                                            "start_date": "2024-04-01",
+                                            "end_date": "2024-04-02",
+                                            "currency_id": 1,
+                                            "min_price": 150,
+                                            "max_price": 250,
+                                            "created_by_name": "stiven smith",
+                                            "remaining_quantity": 150,
+                                            "total_amount": 0,
+                                            "event_status": 1,
+                                            "tickets": [
+                                                {
+                                                    "id": "lejRej",
+                                                    "ticket_type": "VIP",
+                                                    "quantity": 50,
+                                                    "max_ticket_per_person": 5,
+                                                    "description": "VIP ticket includes front-row seating and backstage access.",
+                                                    "price": 250,
+                                                    "status": 1,
+                                                    "booked_quantity": 0
+                                                },
+                                                {
+                                                    "id": "mbk5ez",
+                                                    "ticket_type": "Platinum",
+                                                    "quantity": 100,
+                                                    "max_ticket_per_person": 10,
+                                                    "description": "Platinum ticket includes premium seating and a souvenir gift.",
+                                                    "price": 150,
+                                                    "status": 1,
+                                                    "booked_quantity": 0
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when given id not exist",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event not found."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when event not belong to logged in user",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You are not authorized to view this event details."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'event_id'"
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "fields": {
+                                                    "": [
+                                                        "Must have required property 'event_id'"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "create-duplicate-event": {
+            "summary": "create duplicate event",
+            "description": "This API use for creating duplicat event",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "ID of the event to be copy (encrypted)",
+                    "schema": {
+                        "type": "string",
+                        "example": "vbmOeY"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When duplicate event create successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Duplicate event create successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when given id not exist",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Event not found."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when other user try to create duplicate event.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You are not authorized to create duplicate of this event."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'event_id'"
+                                            },
+                                            "data": {
+                                                "fields": {
+                                                    "": [
+                                                        "Must have required property 'event_id'"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "edit-ticket-details": {
+            "summary": "Edit Ticket Details API.",
+            "description": "This API use for edit ticket details",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "event_id",
+                    "schema": {
+                        "type": "string",
+                        "example": "kazYeJ"
+                    }
+                },
+                {
+                    "in": "path",
+                    "name": "ticket_id",
+                    "required": true,
+                    "description": "ticket_id",
+                    "schema": {
+                        "type": "string",
+                        "example": "7ax9by"
+                    }
+                }
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "ticket_type",
+                                "price",
+                                "quantity",
+                                "max_ticket_per_person",
+                                "description"
+                            ],
+                            "properties": {
+                                "ticket_type": {
+                                    "type": "string",
+                                    "description": "Enter ticket type (min-length-2, max-langth-30)",
+                                    "example": "VIP"
+                                },
+                                "price": {
+                                    "type": "number",
+                                    "description": "Enter ticket price",
+                                    "example": 250
+                                },
+                                "quantity": {
+                                    "type": "number",
+                                    "description": "Enter ticket quantity",
+                                    "example": 100
+                                },
+                                "max_ticket_per_person": {
+                                    "type": "number",
+                                    "description": "Enter max ticket per person purchase quantity",
+                                    "example": 100
+                                },
+                                "description": {
+                                    "type": "string",
+                                    "description": "Enter ticket description (min-length-2, max-langth-250)",
+                                    "example": "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When ticket updated successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Ticket updated successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when Header is missing.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Ticket type required response.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'ticket_type'"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Ticket price required response.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'price'"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "When ticket ID and event Id's combination not match",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "The combination of event ID and ticket ID provided does not match."
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "edit-ticket-status": {
+            "summary": "Edit ticket status",
+            "description": "This API use to toggle event status",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "Enter event id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                },
+                {
+                    "in": "path",
+                    "name": "ticket_id",
+                    "required": true,
+                    "description": "Enter ticket id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "status"
+                            ],
+                            "properties": {
+                                "status": {
+                                    "type": "string",
+                                    "description": "Select ticket status (0:not available, 1:available)",
+                                    "enum": [
+                                        0,
+                                        1
+                                    ],
+                                    "example": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When ticket updated successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Ticket status updated successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when Header is missing.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when ticket purchased by the user.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "The ticket has been purchased by the customer so you can't change the ticket status."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "When ticket ID and event Id's combination not match",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "The combination of event ID and ticket ID provided does not match."
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "ticket status requeried.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'status'"
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "delete-ticket": {
+            "summary": "Delete ticket",
+            "description": "This API use to Delete ticket.",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "Enter event id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                },
+                {
+                    "in": "path",
+                    "name": "ticket_id",
+                    "required": true,
+                    "description": "Enter ticket id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When ticket deleted successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when Header is missing.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "error": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when ticket purchased by the user.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 174
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "When ticket ID and event Id's combination not match",
+                                        "properties": {
+                                            "message": {
+                                                "type": "number",
+                                                "example": 152
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-event-dashboard-details": {
+            "summary": "Get event dashboard details",
+            "description": "This API use to get event dashboard details.",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "Enter event id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When event dashboard details displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "event_id": "vbmOeY",
+                                            "total_booking": 8,
+                                            "total_quantity": 280,
+                                            "total_view": 4,
+                                            "ticket_buyers": 1,
+                                            "tickets": [
+                                                {
+                                                    "ticket_type": "VIP",
+                                                    "booked_count": 3
+                                                },
+                                                {
+                                                    "ticket_type": "Platinum",
+                                                    "booked_count": 2
+                                                },
+                                                {
+                                                    "ticket_type": "Classic",
+                                                    "booked_count": 3
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when Header is missing.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "error": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "When event not found.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 145
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "add-ticket": {
+            "summary": "Add new Ticket.",
+            "description": "This API use to add new ticket.",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "event_id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "ticket_type",
+                                "price",
+                                "quantity",
+                                "max_ticket_per_person",
+                                "description"
+                            ],
+                            "properties": {
+                                "ticket_type": {
+                                    "type": "string",
+                                    "description": "Enter ticket type (min-length-2, max-langth-30)",
+                                    "example": "General Admission"
+                                },
+                                "price": {
+                                    "type": "number",
+                                    "description": "Enter ticket price",
+                                    "example": 150
+                                },
+                                "quantity": {
+                                    "type": "number",
+                                    "description": "Enter ticket quantity",
+                                    "example": 150
+                                },
+                                "max_ticket_per_person": {
+                                    "type": "number",
+                                    "description": "Enter max ticket per person purchase quantity",
+                                    "example": 10
+                                },
+                                "description": {
+                                    "type": "string",
+                                    "description": "Enter ticket description (min-length-2, max-langth-250)",
+                                    "example": "General admission ticket for standard seating."
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When ticket added successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when Header is missing.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "nu,ber",
+                                                "example": "100"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Invalid ticket type legnth response.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": "130"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Invalid ticket price response.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": "131"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Invalid ticket quantity response.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": "133"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Invalid max ticket per person quantity.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": "135"
+                                            },
+                                            "data": {}
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Invalid ticket description legnth response.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": "132"
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+
+
+        "scanner-ticket-list": {
+            "summary": "ticket list for scanner",
+            "description": "This API used to displayed ticket list for scanner.",
+            "tags": [
+                "Events"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When events tickets displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "currency_id": 1,
+                                            "event_tickets": [
+                                                {
+                                                    "ticket_id": "lejRej",
+                                                    "ticket_type": "VIP",
+                                                    "ticket_price": 250,
+                                                    "booked_count": 0,
+                                                    "remaining_count": 50,
+                                                    "ticket_per_person_quantity": 5,
+                                                    "description": "VIP ticket includes front-row seating and backstage access."
+                                                },
+                                                {
+                                                    "ticket_id": "mbk5ez",
+                                                    "ticket_type": "Platinum",
+                                                    "ticket_price": 150,
+                                                    "booked_count": 0,
+                                                    "remaining_count": 100,
+                                                    "ticket_per_person_quantity": 10,
+                                                    "description": "Platinum ticket includes premium seating and a souvenir gift."
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "integer",
+                                                "example": 158
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

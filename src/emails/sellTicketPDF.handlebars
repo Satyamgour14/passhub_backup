@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{app_name}} - Tickets</title>
+</head>
+
+<style type="text/css">
+    .ticket-details {
+        margin-top: 30px;
+    }
+    .ticket-details .hdg-lable {
+        margin:0px; font-size:15px; line-height:0px;
+    }
+    .ticket-details .details {
+        font-size: 15px; margin:10px;
+    }
+    .ticket-details .details-address {
+        font-size: 14px;
+    }
+    .ticket-details .ticket-type {
+        font-size: 15px; margin:10px; color: #d34900; font-weight: 600;
+    }
+    .ticket-details-container {
+        width: 50%; display: block; margin: 0px auto; text-align: center;
+    }
+    .header-container {
+        width:100%; margin-bottom:100px; padding:0px;
+    }
+    .header-container .pdf-logo {
+        width: 100%;
+    }
+    .header-container .pdf-logo img {
+        width:100px; display: block; margin: auto;
+    }
+    .header-container .page-heading {
+        width: 100%; text-align: center;
+    }
+    .header-container .page-heading h2 {
+        color: #303030; font-family: sans-serif; margin: auto;
+    }
+    .ticket-details-container .details-heading {
+        margin:0px; color: #d34900;
+    }
+</style>
+
+<body style="margin: 0px; padding:0px; font-family: 'Montserrat' , sans-serif;">
+
+    {{#each tickets}}
+
+    {{!-- header start --}}
+    <div class="header-container">
+        <div class="pdf-logo">
+            <img src="{{this.pdfLogoPath}}">
+        </div>
+
+        <div class="page-heading">
+            <h2>{{this.appName}} - Tickets</h2>
+        </div>
+    </div>
+    {{!-- header end --}}
+
+
+    <div class="ticket-details-container">
+        <h4 class="details-heading">Below are the details of your booking</h4>
+
+        <div class="ticket-details">
+            <h4 class="hdg-lable">Event</h4>
+            <p class="details">{{this.eventName}}</p>
+        </div>
+
+        <div class="ticket-details">
+            <h4 class="hdg-lable">Start Date & Time</h4>
+            <p class="details">{{this.startDate}}, {{this.startAt}}</p>
+        </div>
+
+        <div class="ticket-details">
+            <h4 class="hdg-lable">End Date & Time</h4>
+            <p class="details">{{this.endDate}}, {{this.endAt}}</p>
+        </div>
+
+        <img src="data:image/png;base64,{{this.bufferQr}}" alt="QR code for {{this.ticketType}} ticket">
+
+        <div class="ticket-details">
+            <h4 class="hdg-lable">Ticket Type</h4>
+            <p class="ticket-type">{{this.ticketType}}</p>
+        </div>
+
+        <div class="ticket-details">
+            <p class="details-address">{{this.venue}}</p>
+        </div>
+
+    </div>
+
+
+    <div style="page-break-after:always;"></div>
+    {{/each}}
+</body>
+
+</html>

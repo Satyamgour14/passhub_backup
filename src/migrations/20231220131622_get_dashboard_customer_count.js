@@ -1,0 +1,18 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+    return knex.raw(`DROP PROCEDURE IF EXISTS get_dashboard_customer_count`)
+        .then(() => {
+            return knex.raw(`CREATE PROCEDURE get_dashboard_customer_count() NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER SELECT COUNT('id') as totalCount FROM users WHERE user_type = 1 AND status = 1 AND is_deleted = 0`);
+        });
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+    return knex.raw(`DROP PROCEDURE get_dashboard_customer_count`)
+};

@@ -1,0 +1,80 @@
+{
+  "tags": [
+    {
+      "name": "Auth",
+      "description": "This is auth module."
+    },
+    {
+      "name": "Events",
+      "description": "This is event module."
+    },
+    {
+      "name": "Customer",
+      "description": "This is customer module."
+    },
+    {
+      "name": "customerEvents",
+      "description": "This is customer event module."
+    },
+    {
+      "name": "Organizers",
+      "description": "This is organizers module."
+    },
+    {
+      "name": "Search",
+      "description": "This is search module."
+    },
+    {
+      "name": "Profile",
+      "description": "This is user profile module."
+    },
+    {
+      "name": "customerCards",
+      "description": "This is customer card module."
+    },
+    {
+      "name": "Settings",
+      "description": "This is common setting module for all type of users."
+    },
+    {
+      "name": "Notification",
+      "description": "This is notification module."
+    },
+    {
+      "name": "Admin",
+      "description": "This is admin module."
+    },
+    {
+      "name": "Staff",
+      "description": "This is staff module."
+    },
+    {
+      "name": "customerBooking",
+      "description": "This is customer ticket booking module."
+    },
+    {
+      "name": "customerTicket",
+      "description": "This is customer ticket module."
+    },
+    {
+      "name": "Scanner",
+      "description": "This is scanner module."
+    },
+    {
+      "name": "adminEvents",
+      "description": "This is admin events module."
+    },
+    {
+      "name": "adminContents",
+      "description": "This is admin contents module."
+    },
+    {
+      "name": "adminOrganizer",
+      "description": "This is admin organizer module."
+    },
+    {
+      "name": "adminCustomer",
+      "description": "This is admin customer module."
+    }
+  ]
+}

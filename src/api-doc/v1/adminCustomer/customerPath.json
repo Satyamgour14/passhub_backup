@@ -1,0 +1,639 @@
+{
+    "components": {
+        "admin-customers": {
+            "summary": "Admin customers",
+            "description": "This API is used for showing admin customers list.",
+            "tags": [
+                "adminCustomer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "pageNo",
+                    "description": "Enter page no.",
+                    "example": "1",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "search",
+                    "description": "Enter search value",
+                    "example": "",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "orderBy",
+                    "description": "Enter orderBy column name [userId(default), name, email]",
+                    "example": "name",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "order",
+                    "description": "Select order type (ascending(default), descending)",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "asc",
+                            "desc"
+                        ]
+                    },
+                    "example": "asc"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When customer list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "customerList": [
+                                                {
+                                                    "id": "xbojag",
+                                                    "name": "Shubham Sameliya",
+                                                    "email": "shubham@mailinator.com",
+                                                    "image": "https://passhubstorage.blob.core.windows.net/customer-profile-picture/6bqef5lvyzy4m1.webp?sv=2023-11-03&st=2024-05-09T08%3A38%3A49Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=2yEfnQdgvKJ76ABaJzezqrUIWBHSxGo%2FNJQIKz0axNo%3D"
+                                                },
+                                                {
+                                                    "id": "penRe7",
+                                                    "name": "Ankur Sharma",
+                                                    "email": "ankur@mailinator.com",
+                                                    "image": "https://passhubstorage.blob.core.windows.net/customer-profile-picture/6bqkq0lvw7usp2.webp?sv=2023-11-03&st=2024-05-07T09%3A56%3A54Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=fc0ilFS0yUBy5prUbKMzRi1vpn0elJy2oWXRiV6S1Gc%3D"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-customer-details": {
+            "summary": "Admin customer details",
+            "description": "This API is used for showing customer details.",
+            "tags": [
+                "adminCustomer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "customerId",
+                    "description": "Enter customer id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When customer details displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "id": "xbojag",
+                                            "name": "Shubham Sameliya",
+                                            "email": "shubham@mailinator.com",
+                                            "image": "https://passhubstorage.blob.core.windows.net/customer-profile-picture/6bqef5lvyzy4m1.webp?sv=2023-11-03&st=2024-05-09T08%3A38%3A49Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=2yEfnQdgvKJ76ABaJzezqrUIWBHSxGo%2FNJQIKz0axNo%3D",
+                                            "favouriteCount": 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid customer id.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 160
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-customer-events-list": {
+            "summary": "Admin customer events list",
+            "description": "This API is used for showing customer events list.",
+            "tags": [
+                "adminCustomer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "pageNo",
+                    "description": "Enter page number",
+                    "example": "1",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "path",
+                    "name": "customerId",
+                    "description": "Enter customer id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When customer events displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "customerEventCount": 1,
+                                            "loadMore": false,
+                                            "customerEventList": [
+                                                {
+                                                    "id": "7ax9by",
+                                                    "eventName": "Basket of Gold Events",
+                                                    "location": " 501-504, Fifth Floor, Krishna Tower, Pipliyahana Rd, above ICICI Bank, opposite Scheme No. 140, Brajeshwari Extension, Greater Brajeshwari, Indore, Madhya Pradesh 452016",
+                                                    "minPrice": 150,
+                                                    "maxPrice": 250,
+                                                    "totalPrice": 500,
+                                                    "startDate": "2024-05-09",
+                                                    "endDate": "2024-05-10",
+                                                    "startAt": "11:00:00",
+                                                    "endAt": "15:30:00",
+                                                    "fundReleased": 1,
+                                                    "organizerName": "Abhi Jain",
+                                                    "currencySymbol": "$",
+                                                    "timeZone": "UTC +5:30",
+                                                    "coverImage": "https://passhubstorage.blob.core.windows.net/organizer-event-cover-images/6bqgbhlvxen987.webp?sv=2023-11-03&st=2024-05-08T05%3A54%3A42Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=lPhzRmNNeZJhHwAvTU9FcTdMZguH9HZmjMGBFRf6tVY%3D"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid customer id.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 160
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-customer-favourites-list": {
+            "summary": "Admin customer favourites list",
+            "description": "This API is used for showing customer favourites list.",
+            "tags": [
+                "adminCustomer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "pageNo",
+                    "description": "Enter page number",
+                    "example": "1",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "path",
+                    "name": "customerId",
+                    "description": "Enter customer id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When customer favourites displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "customerFavouriteCount": 1,
+                                            "loadMore": false,
+                                            "customerFavouriteList": [
+                                                {
+                                                    "id": "nel5aK",
+                                                    "name": "Anupam Sharma",
+                                                    "email": "anupam@mailinator.com",
+                                                    "address": "Vijay Nagar",
+                                                    "contact": "+91 7878487875",
+                                                    "organizationName": "Anupam organization",
+                                                    "eventCount": 1,
+                                                    "usdAmount": 0,
+                                                    "etbAmount": 0,
+                                                    "otherCurrencyAmount": 0,
+                                                    "image": "https://passhubstorage.blob.core.windows.net/organizer-profile-picture/6bq8lplvw0e4to.webp?sv=2023-11-03&st=2024-05-07T06%3A28%3A01Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=EMWpeWdVRX3POzk8ckHGpZ%2FCrPsdhZAF1VdXob5U%2B2U%3D"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid customer id.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 160
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-customer-changeActiveStatus": {
+            "summary": "Admin customer change active status",
+            "description": "This API is used for change customer active/inactive status.",
+            "tags": [
+                "adminCustomer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "customerId",
+                    "description": "Enter customer id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When customer status changed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid customer id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 160
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

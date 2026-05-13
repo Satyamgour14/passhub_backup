@@ -1,0 +1,639 @@
+{
+    "components": {
+        "admin-login": {
+            "summary": "Admin Login API.",
+            "description": "Authenticates a user and returns an access token",
+            "tags": [
+                "Admin"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "email",
+                                "password"
+                            ],
+                            "properties": {
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter your email",
+                                    "example": "Anything@passhub.com"
+                                },
+                                "password": {
+                                    "type": "string",
+                                    "description": "Enter password that contain at least one uppercase, lowercase, number, and a special character.",
+                                    "example": "Anything#12"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When admin login successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "full_name": "admin",
+                                            "email": "admin@passhub.com",
+                                            "profile_img_relative_path": "http://localhost:4200/image/admin.jpeg",
+                                            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6dHJ1ZSwiYWRtaW5faWQiOiJsZWpSZWoiLCJhZG1pbl90eXBlIjoxLCJkZXZpY2VfaWQiOiIxMjEyMV9uZXciLCJpYXQiOjE2OTc1MjU4MzYsImV4cCI6MTcwNTMwMTgzNn0.Xgwq-71Z_fyBdFxWgi6zsGDk-TzsXCa9y7G6SpbuJAE"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 111
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid email format."
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "email": [
+                                                            "Invalid email format."
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-signup": {
+            "summary": "Admin Signup API.",
+            "description": "Authenticates a user and returns an access token",
+            "tags": [
+                "Admin"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "unique_id"
+                            ],
+                            "properties": {
+                                "picture": {
+                                    "type": "string",
+                                    "format": "binary"
+                                },
+                                "unique_id": {
+                                    "type": "string",
+                                    "description": "Enter Your unique id (It will be generated while adding new user management.)",
+                                    "example": "DG54dg3ds64dfg5s1d2f4h5f43h1fs3g1sd3fg165fd4g3sd1fg51sfd5g131sg5df4hsdgsdgfhfgjgjdfg466sdfwer4"
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "description": "Enter Your name",
+                                    "example": "Example Name"
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter unique email",
+                                    "example": "unique.email@gmail.com"
+                                },
+                                "password": {
+                                    "type": "string",
+                                    "description": "Enter password that contain at least one uppercase, lowercase, number, and a special character.",
+                                    "example": "Anything#12"
+                                },
+                                "confirm_password": {
+                                    "type": "string",
+                                    "description": "Enter password that contain at least one uppercase, lowercase, number, and a special character.",
+                                    "example": "Anything#12"
+                                },
+                                "social_key": {
+                                    "type": "string",
+                                    "description": "Enter Social Key.",
+                                    "example": "77778888999944445"
+                                },
+                                "social_type": {
+                                    "type": "string",
+                                    "description": "Enter Social Type (1 : Google, 2 : Facebook)",
+                                    "example": "1"
+                                },
+                                "social_email": {
+                                    "type": "string",
+                                    "description": "Enter Social Email.",
+                                    "example": "unique.email@gmail.com"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When Admin signup successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "full_name": "admin",
+                                            "email": "admin@passhub.com",
+                                            "profile_img_relative_path": "http://localhost:4200/image/admin.jpeg",
+                                            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6dHJ1ZSwiYWRtaW5faWQiOiJsZWpSZWoiLCJhZG1pbl90eXBlIjoxLCJkZXZpY2VfaWQiOiIxMjEyMV9uZXciLCJpYXQiOjE2OTc1MjU4MzYsImV4cCI6MTcwNTMwMTgzNn0.Xgwq-71Z_fyBdFxWgi6zsGDk-TzsXCa9y7G6SpbuJAE"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid email format."
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "email": [
+                                                            "Invalid email format."
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 156
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-logout": {
+            "summary": "Admin Logout API.",
+            "description": "Expire the auth token.",
+            "tags": [
+                "Admin"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When Admin logout successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "forgot-password": {
+            "summary": "Admin forgot password.",
+            "description": "Request to get reset password link.",
+            "tags": [
+                "Admin"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "email"
+                            ],
+                            "properties": {
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter your email",
+                                    "example": "Anything@passhub.com"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When link send successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "when header missing.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "when email not exist.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 112
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "when invalid email formate.",
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid email format."
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "email": [
+                                                            "Invalid email format."
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "reset-password": {
+            "summary": "Reset new password.",
+            "description": "You can change your password.",
+            "tags": [
+                "Admin"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "unique_record",
+                                "verification_code",
+                                "password"
+                            ],
+                            "properties": {
+                                "unique_record": {
+                                    "type": "string",
+                                    "description": "Enter encrypted unique record",
+                                    "example": "8225627275f9ffdd4d8733ffb3a1bfed3adc41e444f3a0a0f83fe3a94fde881667a6ab9ccbae137d861ccf9af2f969025b24a48e135990dafb0eddfe1f1fc638"
+                                },
+                                "verification_code": {
+                                    "type": "intiger",
+                                    "description": "Enter verification code",
+                                    "example": 1234
+                                },
+                                "password": {
+                                    "type": "string",
+                                    "description": "Enter new password",
+                                    "example": "NewPass@123"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When link send successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 102
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "when header missing.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Verification code not match.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 125
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "When link getting expired.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 156
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "When provide invalid unique record.",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 155
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

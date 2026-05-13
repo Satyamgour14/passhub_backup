@@ -1,0 +1,50 @@
+/**
+ * remove join with `events` table
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+    return knex.raw(`DROP PROCEDURE IF EXISTS fetch_single_ticket`)
+        .then(() => {
+            return knex.raw(`CREATE PROCEDURE fetch_single_ticket(
+                IN ticketId BIGINT, 
+                IN eventId BIGINT
+            ) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+            BEGIN 
+                SELECT 
+                    events_tickets.*,
+                    events_tickets.quantity - (events_tickets.booked_quantity + events_tickets.hold_quantity ) AS remaining_count
+                FROM events_tickets
+                WHERE events_tickets.id = ticketId 
+                AND events_tickets.event_id = eventId;
+        END`);
+        });
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+
+    return knex.raw(`DROP PROCEDURE fetch_single_ticket`)
+    .then(() => {
+        return knex.raw(`CREATE PROCEDURE fetch_single_ticket(
+            IN ticketId INT, 
+            IN eventId INT) 
+            NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+            BEGIN 
+                SELECT 
+                events_tickets.*, 
+                events.organization_id, 
+                events.organizer_id,
+
+                events_tickets.quantity - (events_tickets.booked_quantity + events_tickets.hold_quantity ) AS remaining_count
+
+                FROM events_tickets
+                LEFT JOIN events ON events_tickets.event_id = events.id
+                WHERE events_tickets.id = ticketId 
+                AND events_tickets.event_id = eventId;
+        END`);
+    });
+};

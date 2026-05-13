@@ -1,0 +1,540 @@
+{
+    "components": {
+        "customer-event-details": {
+            "summary": "Customer events details",
+            "description": "This API used to displayed customer event details.",
+            "tags": [
+                "customerEvents"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When events details shown successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "event_id": "lej0Wb",
+                                            "event_name": "Ios check",
+                                            "description": "The first time you have a chance ",
+                                            "start_date": "2024-04-08",
+                                            "end_date": "2024-06-08",
+                                            "start_at": "11:40:24",
+                                            "end_at": "23:40:29",
+                                            "time_zone": "",
+                                            "address": "MINDIII Systems Pvt. Ltd | Best IT Solutions | Web & Mobile App Development Company in India| USA | UK | Canada | Australia, Pipliyahana Road, above ICICI Bank, opposite Scheme No. 140, Brajeshwari Extension, Greater Brajeshwari, Indore, Madhya Pradesh, India",
+                                            "event_type": 1,
+                                            "currency_id": 1,
+                                            "min_price": 250,
+                                            "max_price": 250,
+                                            "favourite_status": 1,
+                                            "is_past_event": 0,
+                                            "cover_image": "https://passhubstorage.blob.core.windows.net/organizer-event-cover-images/5a12n84ltgtxr0p.webp?sv=2023-11-03&st=2024-03-07T06%3A11%3A17Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=A2R99HuqD71GK6rkHJJnI3GzOqyyDIPa6OjJisuxfKo%3D",
+                                            "organizer_details": {
+                                                "organizer_id": "1aKReQ",
+                                                "first_name": "Quality ",
+                                                "last_name": "Mindiii",
+                                                "organization_name": "Quality  Mindiii",
+                                                "organizer_image": "http://localhost:4200/image/default_user.png"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "event-booking-tickets": {
+            "summary": "Event booking tickets",
+            "description": "This API used to displayed event booking tickets.",
+            "tags": [
+                "customerEvents"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When events booking tickets displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "currency_id": 1,
+                                            "event_tickets": [
+                                                {
+                                                    "ticket_id": "lejRej",
+                                                    "ticket_type": "VIP",
+                                                    "ticket_price": 250,
+                                                    "booked_count": 0,
+                                                    "remaining_count": 50,
+                                                    "ticket_per_person_quantity": 5,
+                                                    "description": "VIP ticket includes front-row seating and backstage access."
+                                                },
+                                                {
+                                                    "ticket_id": "mbk5ez",
+                                                    "ticket_type": "Platinum",
+                                                    "ticket_price": 150,
+                                                    "booked_count": 0,
+                                                    "remaining_count": 100,
+                                                    "ticket_per_person_quantity": 10,
+                                                    "description": "Platinum ticket includes premium seating and a souvenir gift."
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "integer",
+                                                "example": 158
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "home-events": {
+            "summary": "Home events",
+            "description": "This API used to displayed home events list.",
+            "tags": [
+                "customerEvents"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When home events displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "nearby_events": {
+                                                "event_list": [
+                                                    {
+                                                        "id": "mbk5ez",
+                                                        "event_name": "Classical Music Concert Events",
+                                                        "event_type": 1,
+                                                        "start_date": "2024-03-26",
+                                                        "end_date": "2024-03-26",
+                                                        "time_zone": "UTC +5:00",
+                                                        "address": " 502, 503 & 504 Krishna Tower, Main Rd, above ICICI Bank, Pipliyahana, Indore, Madhya Pradesh 452016",
+                                                        "favourite_status": 0,
+                                                        "currency_id": 1,
+                                                        "min_price": 150,
+                                                        "max_price": 250,
+                                                        "cover_image": "https://passhubstorage.blob.core.windows.net/organizer-event-cover-images/31atccdhltwzp2fp.webp?sv=2023-11-03&st=2024-03-18T13%3A36%3A49Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=zKR1ZZdoom32CPLqSzX5BUSd1Nct4bA5eLMIRBSdlU8%3D",
+                                                        "distance": 4.27
+                                                    }
+                                                ]
+                                            },
+                                            "based_on_your_view": {
+                                                "event_list": [
+                                                    {
+                                                        "id": "lejRej",
+                                                        "event_name": "Sattu Club New",
+                                                        "event_type": 1,
+                                                        "start_date": "2023-10-14",
+                                                        "end_date": "2023-10-15",
+                                                        "time_zone": "UTC +5:00",
+                                                        "address": "Bicholi Mardana, Indore",
+                                                        "favourite_status": 0,
+                                                        "currency_id": 1,
+                                                        "min_price": 100,
+                                                        "max_price": 500,
+                                                        "cover_image": "http://localhost:4200/uploads/organizer/event_cover_images/31auc7emlmhevw91.webp",
+                                                        "distance": 4.27
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "event-feedback": {
+            "summary": "Post event feedback.",
+            "description": "This API use to post feedback for event.",
+            "tags": [
+                "customerEvents"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "event_id",
+                    "required": true,
+                    "description": "event_id",
+                    "schema": {
+                        "type": "string",
+                        "example": "lejRej"
+                    }
+                }
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "comment"
+                            ],
+                            "properties": {
+                                "comment": {
+                                    "type": "string",
+                                    "description": "Enter Event Feedback (min-length-2, max-langth-1000)",
+                                    "example": "Enjoyed event's engaging content. Suggestions for better organization. Overall positive experience. Grateful for the opportunity. Willing to assist further."
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When feedback saved successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when Header is missing.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "nu,ber",
+                                                "example": "100"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Event Id not exist.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": "145"
+                                            },
+                                            "data": {}
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

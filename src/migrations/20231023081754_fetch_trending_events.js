@@ -1,0 +1,58 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+
+    return knex.raw(`DROP PROCEDURE IF EXISTS fetch_trending_events`)
+        .then(() => {
+            return knex.raw(
+                `CREATE PROCEDURE fetch_trending_events(IN latitideValue INT, IN longitudeValue INT, IN userIdValue INT, IN limitValue INT, IN offsetValue INT, IN eventTypeValue VARCHAR(2), IN startDateValue VARCHAR(12), IN endDateValue VARCHAR(12), IN distanceFromValue INT, IN distanceToValue INT, IN searchValue VARCHAR(100)) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER select events.id, event_name, event_type, DATE_FORMAT(events.start_date, "%Y-%m-%d") as start_date, (SUM(events_tickets.booked_quantity) / SUM(events_tickets.quantity)) * 100 AS tickets_booking_percentage, DATE_FORMAT(events.end_date, "%Y-%m-%d") as end_date, address, (CASE WHEN object_id IS NOT NULL THEN 1 ELSE 0 END) AS favourite_status, min(events_tickets.price) as min_price, max(events_tickets.price) as max_price, cover_image,
+                CASE
+                    WHEN (distanceFromValue IS NOT NULL OR distanceFromValue = 0) AND distanceToValue IS NOT NULL THEN
+                        ROUND(
+                            6371 * 2 * ASIN(SQRT(
+                                POWER(SIN(RADIANS(events.latitude - latitideValue) / 2), 2) +
+                                COS(RADIANS(latitideValue)) * COS(RADIANS(events.latitude)) *
+                                POWER(SIN(RADIANS(events.longitude - longitudeValue) / 2), 2)
+                            )),
+                            2
+                        )
+                END AS distance
+            FROM events
+            LEFT JOIN users_favourites ON users_favourites.object_type = 1
+                AND users_favourites.user_id = userIdValue
+                AND users_favourites.object_id = events.id
+            LEFT JOIN events_tickets ON events_tickets.event_id = events.id
+            WHERE
+                events.status = 1
+                AND (
+                    eventTypeValue = '' OR events.event_type = eventTypeValue
+                )
+                AND (
+                    (startDateValue = '' AND endDateValue = '') OR
+                    (events.start_date BETWEEN startDateValue AND endDateValue)
+                )
+
+                AND (
+                    searchValue = '' OR
+                    events.event_name LIKE CONCAT('%', searchValue, '%') COLLATE utf8mb4_general_ci OR
+                    events.address LIKE CONCAT('%', searchValue, '%') COLLATE utf8mb4_general_ci
+                )
+            GROUP BY events.id
+            HAVING distance BETWEEN distanceFromValue AND distanceToValue
+            ORDER BY
+                tickets_booking_percentage DESC,
+                events.view_count DESC
+            LIMIT limitValue OFFSET offsetValue`
+            );
+        });
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+    return knex.raw(`DROP PROCEDURE fetch_trending_events`)
+};

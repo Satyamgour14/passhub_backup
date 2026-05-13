@@ -1,0 +1,748 @@
+{
+    "components": {
+        "add-tickets-booking": {
+            "summary": "Event ticket book",
+            "description": "This API use for book event ticket",
+            "tags": [
+                "customerBooking"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "payment_method",
+                                "event_id",
+                                "tickets"
+                            ],
+                            "properties": {
+                                "payment_method": {
+                                    "type": "intiger",
+                                    "description": "1:stripe, 2:chapa",
+                                    "enum": [
+                                        1,
+                                        2
+                                    ],
+                                    "example": 1
+                                },
+                                "event_id": {
+                                    "type": "string",
+                                    "description": "Enter encrypt event id",
+                                    "example": "lejRej"
+                                },
+                                "tickets": {
+                                    "type": "object",
+                                    "example": [
+                                        {
+                                            "ticket_id": "lejRej",
+                                            "quantity": 3
+                                        },
+                                        {
+                                            "ticket_id": "mbk5ez",
+                                            "quantity": 4
+                                        }
+                                    ]
+                                },
+                                "booking_id": {
+                                    "type": "string",
+                                    "description": "Enter booking id for update quantity",
+                                    "example": "6cad4bb12820c86b072c889e7cba17162396ec636c2028aac1557c9c21d5f168"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When ticket booked as pending successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "bookingId": "5e4a0296f1116bffa1dbede1c9f5cd661d88fefc5256aea87801d2bd3cf134f0",
+                                            "paymentBreakdown": {
+                                                "subtotal": 100,
+                                                "processingFee": 12.04,
+                                                "processingFeeBreakdown": {
+                                                    "gatewayProcessingFee": 3.99,
+                                                    "serviceFee": 7,
+                                                    "taxOnServiceFee": 1.05
+                                                },
+                                                "taxes": [
+                                                    {
+                                                        "taxType": "vat",
+                                                        "taxPercent": 15,
+                                                        "taxAmount": 15,
+                                                        "taxTitle": "VAT"
+                                                    }
+                                                ],
+                                                "total": 127.04
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when quantity grater then remaninig quantity",
+                                        "properties": {
+                                            "code": {
+                                                "type": "intiger",
+                                                "example": 122
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": [
+                                                    {
+                                                        "ticket_id": "lejRej",
+                                                        "ticket_type": "V-VIP",
+                                                        "ticket_price": 250,
+                                                        "booked_count": 47,
+                                                        "remaining_count": 3,
+                                                        "total_booking_quantity": 0,
+                                                        "ticket_per_person_quantity": 5,
+                                                        "description": "VIP ticket includes front-row seating and backstage access."
+                                                    },
+                                                    {
+                                                        "ticket_id": "mbk5ez",
+                                                        "ticket_type": "v-Platinum",
+                                                        "ticket_price": 150,
+                                                        "booked_count": 6,
+                                                        "remaining_count": 94,
+                                                        "total_booking_quantity": 0,
+                                                        "ticket_per_person_quantity": 10,
+                                                        "description": "Platinum ticket includes premium seating and a souvenir gift."
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "delete-pending-tickets-booking": {
+            "summary": "Delete pending tickets",
+            "description": "This API use for delete pending ticket bookings.",
+            "tags": [
+                "customerBooking"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "bookingId",
+                    "description": "booking Id (encrypted)",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "example": "6cad4bb12820c86b072c889e7cba17162396ec636c2028aac1557c9c21d5f168"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Pending ticket bookings delete successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "create-payment-intent": {
+            "summary": "Create payment intent",
+            "description": "This API use to create payment intent.",
+            "tags": [
+                "customerBooking"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "payment_method",
+                                "booking_id"
+                            ],
+                            "properties": {
+                                "payment_method": {
+                                    "type": "intiger",
+                                    "description": "1:stripe, 2:chapa",
+                                    "enum": [
+                                        1,
+                                        2
+                                    ],
+                                    "example": 1
+                                },
+                                "payment_source_id": {
+                                    "type": "string",
+                                    "description": "Enter stripe card id (required for stripe)",
+                                    "example": "card_1Oc2b9Gn0yyhnUzN0prQGZ0h"
+                                },
+                                "booking_id": {
+                                    "type": "string",
+                                    "description": "Enter booking id",
+                                    "example": "6cad4bb12820c86b072c889e7cba17162396ec636c2028aac1557c9c21d5f168"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When payment intent created successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "intent_id": "pi_3Oc2boGn0yyhnUzN17p44KMb",
+                                            "client_secret": "pi_3Oc2boGn0yyhnUzN17p44KMb_secret_tUuOsOmqboQyhhwzoK1h0RvVe",
+                                            "status": "requires_payment_method"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing.",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Pending tickets not found..",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 186
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "confirm-bookings": {
+            "summary": "Confirm ticket booking and Free event booking",
+            "description": "This API use for confirm booking with stripe and purches free event's tickets.",
+            "tags": [
+                "customerBooking"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "event_id",
+                                "payment_method",
+                                "booking_id"
+                            ],
+                            "properties": {
+                                "event_id": {
+                                    "type": "string",
+                                    "description": "Enter encrypt event id",
+                                    "example": "lejRej"
+                                },
+                                "payment_method": {
+                                    "type": "intiger",
+                                    "description": "0: Free event, 1:Stripe",
+                                    "enum": [
+                                        0,
+                                        1
+                                    ],
+                                    "example": 1
+                                },
+                                "payment_token": {
+                                    "type": "string",
+                                    "description": "Enter intent id(required for payment_method stripe)",
+                                    "example": "pi_3Oc2boGn0yyhnUzN17p44KMb"
+                                },
+                                "booking_id": {
+                                    "type": "string",
+                                    "description": "Enter booking id",
+                                    "example": "6cad4bb12820c86b072c889e7cba17162396ec636c2028aac1557c9c21d5f168"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When ticket booking completed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {}
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-payment-breakdown": {
+            "summary": "get payment breakdown",
+            "description": "This API use for get payment breakdown for stripe",
+            "tags": [
+                "customerBooking"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "event_id",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    },
+                    "description": "Enter encrypted event ID",
+                    "example": "lejRej"
+                },
+                {
+                    "in": "query",
+                    "name": "payment_method",
+                    "required": true,
+                    "schema": {
+                        "type": "number",
+                        "enum": [
+                            1,
+                            2
+                        ]
+                    },
+                    "description": "1:stripe, 2:chapa"
+                },
+                {
+                    "in": "query",
+                    "name": "card_id",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    },
+                    "description": "Enter encrypted card ID",
+                    "example": "ec1fb448abc870da6b88772290a35ea105ee3810be9d124e261f7a29cc242b2b7813df2dcf7e1f64a8448680838b900d"
+                },
+                {
+                    "in": "query",
+                    "name": "booking_id",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    },
+                    "description": "Enter encrypted booking ID",
+                    "example": "6cad4bb12820c86b072c889e7cba17162396ec636c2028aac1557c9c21d5f168"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When payment breakdown fetch successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "bookingId": "5e4a0296f1116bffa1dbede1c9f5cd661d88fefc5256aea87801d2bd3cf134f0",
+                                            "paymentBreakdown": {
+                                                "subtotal": 100,
+                                                "processingFee": 12.04,
+                                                "processingFeeBreakdown": {
+                                                    "gatewayProcessingFee": 3.99,
+                                                    "serviceFee": 7,
+                                                    "taxOnServiceFee": 1.05
+                                                },
+                                                "taxes": [
+                                                    {
+                                                        "taxType": "vat",
+                                                        "taxPercent": 15,
+                                                        "taxAmount": 15,
+                                                        "taxTitle": "VAT"
+                                                    }
+                                                ],
+                                                "total": 127.04
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "Event not found",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 145
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

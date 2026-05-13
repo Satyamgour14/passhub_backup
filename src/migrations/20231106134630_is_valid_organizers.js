@@ -1,0 +1,21 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+
+    return knex.raw(`DROP PROCEDURE IF EXISTS is_valid_organizers`)
+        .then(() => {
+            return knex.raw(
+                `CREATE PROCEDURE is_valid_organizers(IN userIdValue INT, IN userTypeValue INT) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER select * from users where id = userIdValue and user_type = userTypeValue and is_deleted = 0 and status = 1 limit 1`
+            );
+        });
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+    return knex.raw(`DROP PROCEDURE is_valid_organizers`)
+};

@@ -1,0 +1,2071 @@
+{
+    "components": {
+        "edit-customer-profile": {
+            "summary": "Edit Customer Profile API.",
+            "description": "update customer details",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "first_name",
+                                "last_name",
+                                "email"
+                            ],
+                            "properties": {
+                                "profile_image": {
+                                    "type": "string",
+                                    "description": "Select profile image",
+                                    "format": "binary"
+                                },
+                                "first_name": {
+                                    "type": "string",
+                                    "description": "Enter first name",
+                                    "example": "stive"
+                                },
+                                "last_name": {
+                                    "type": "string",
+                                    "description": "Enter last name",
+                                    "example": "smith"
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter email",
+                                    "example": "smith.stive@gmail.com"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "Organizer profile updated successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Your profile updated successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "When the user type of body and token does not match.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid user type."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when select gallery image grater then 5.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You can upload up to 5 images at a time."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when image extention not allow for profile image",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Image must have extention jpg, jpeg, gif, png, eps, raw, bmp, tiff, webp."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when entered email already exist",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Email already in use, please use other emails."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when first_name key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'first_name'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when last_name key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'last_name'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when email key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'email'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when address key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'address'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when latitude key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'latitude'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when logitude key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'logitude'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when city key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'city'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when state key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'state'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when state_code key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'state_code'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when country key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'country'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when postal_code key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'postal_code'"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "edit-organizer-profile": {
+            "summary": "Edit Organizer Profile API.",
+            "description": "update organizer details",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "first_name",
+                                "last_name",
+                                "email",
+                                "phone_country_code",
+                                "phone_dial_code",
+                                "phone_number",
+                                "organization_name",
+                                "bio",
+                                "address",
+                                "latitude",
+                                "longitude",
+                                "city",
+                                "state",
+                                "state_code",
+                                "country",
+                                "postal_code"
+                            ],
+                            "properties": {
+                                "profile_image": {
+                                    "type": "string",
+                                    "description": "Select profile image",
+                                    "format": "binary"
+                                },
+                                "first_name": {
+                                    "type": "string",
+                                    "description": "Enter first name",
+                                    "example": "stive"
+                                },
+                                "last_name": {
+                                    "type": "string",
+                                    "description": "Enter last name",
+                                    "example": "smith"
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter email",
+                                    "example": "smith.stive@gmail.com"
+                                },
+                                "phone_country_code": {
+                                    "type": "string",
+                                    "description": "Enter phone country code",
+                                    "example": "IN"
+                                },
+                                "phone_dial_code": {
+                                    "type": "number",
+                                    "description": "Enter country dial code",
+                                    "example": "+91"
+                                },
+                                "phone_number": {
+                                    "type": "number",
+                                    "description": "Enter phone number",
+                                    "example": "9632587410"
+                                },
+                                "organization_name": {
+                                    "type": "string",
+                                    "description": "Enter organization name",
+                                    "example": "Fantastic events club"
+                                },
+                                "bio": {
+                                    "type": "string",
+                                    "description": "Enter bio",
+                                    "example": "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+                                },
+                                "delete_gallery_img_id": {
+                                    "type": "string",
+                                    "description": "Enter the image id to be deleted in a separate comma.",
+                                    "example": ""
+                                },
+                                "gallery_img": {
+                                    "type": "string",
+                                    "description": "Select gallery images",
+                                    "format": "binary"
+                                },
+                                "address": {
+                                    "type": "string",
+                                    "description": "Enter address",
+                                    "example": "123 Main Street, Indore, Madhya Pradesh, India"
+                                },
+                                "latitude": {
+                                    "type": "number",
+                                    "description": "Enter latitude",
+                                    "example": "22.7196"
+                                },
+                                "longitude": {
+                                    "type": "number",
+                                    "description": "Enter longitude",
+                                    "example": "75.8577"
+                                },
+                                "city": {
+                                    "type": "string",
+                                    "description": "Enter city",
+                                    "example": "Indore"
+                                },
+                                "state": {
+                                    "type": "string",
+                                    "description": "Enter state",
+                                    "example": "Madhya Pradesh"
+                                },
+                                "state_code": {
+                                    "type": "string",
+                                    "description": "Enter state_code",
+                                    "example": "MP"
+                                },
+                                "country": {
+                                    "type": "string",
+                                    "description": "Enter country",
+                                    "example": "India"
+                                },
+                                "postal_code": {
+                                    "type": "number",
+                                    "description": "Enter postal_code",
+                                    "example": "452001"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "Organizer profile updated successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Your profile updated successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "When the user type of body and token does not match.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid user type."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when select gallery image grater then 5.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "You can upload up to 5 images at a time."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when image extention not allow (profile image,gallery image)",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Image must have extention jpg, jpeg, gif, png, eps, raw, bmp, tiff, webp."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when entered email already exist",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Email already in use, please use other emails."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when first_name key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'first_name'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when last_name key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'last_name'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when email key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'email'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when phone_dial_code key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'phone_dial_code'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when phone_number key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'phone_number'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when address key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'address'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when organization_name key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'organization_name'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when bio key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'bio'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when delete_gallery_img_id key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'delete_gallery_img_id'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when address key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'address'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when latitude key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'latitude'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when logitude key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'logitude'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when city key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'city'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when state key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'state'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when state_code key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'state_code'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when country key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'country'"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when postal_code key missing from request",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'postal_code'"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "update-customer-location": {
+            "summary": "Update customer location",
+            "description": "This API used to update customer location",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "address",
+                                "latitude",
+                                "longitude",
+                                "city",
+                                "state",
+                                "state_code",
+                                "country",
+                                "postal_code"
+                            ],
+                            "properties": {
+                                "address": {
+                                    "type": "string",
+                                    "description": "Enter customer address here."
+                                },
+                                "latitude": {
+                                    "type": "number",
+                                    "description": "Enter customer latitude here."
+                                },
+                                "longitude": {
+                                    "type": "number",
+                                    "description": "Enter customer longitude here."
+                                },
+                                "city": {
+                                    "type": "string",
+                                    "description": "Enter customer city here."
+                                },
+                                "state": {
+                                    "type": "string",
+                                    "description": "Enter customer state here."
+                                },
+                                "state_code": {
+                                    "type": "string",
+                                    "description": "Enter customer state code here."
+                                },
+                                "country": {
+                                    "type": "string",
+                                    "description": "Enter customer country name here."
+                                },
+                                "postal_code": {
+                                    "type": "number",
+                                    "description": "Enter customer postal code here."
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When customer location updated successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 160
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-organizer-profile": {
+            "summary": "Get Organizer Profile Details.",
+            "description": "Return organizer profile details",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "success response",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "description": "When organizer profile details fetch successfully.",
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Organizer profile details fetch successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "email": "kohali@mailinator.com",
+                                            "notification_enable": 1,
+                                            "fullname": "virat kohali",
+                                            "profile_image": "http://localhost:4200/uploads/organizer/profile_picture/31atc68olnbeqhok.webp",
+                                            "organization_name": "The juniore crecket club",
+                                            "bio": "Hello! My name is Virat, Holkar Cricket Stadium is located in Indore, Madhya Pradesh, India. It is owned and operated by Madhya Pradesh Cricket Association and serves as it's headquarter.",
+                                            "total_events": 2,
+                                            "organizer_gallery": {
+                                                "total_count": 4,
+                                                "load_more": false,
+                                                "img_list": [
+                                                    "http://localhost:4200/uploads/organizer/gallery_images/31atc82ulncrtht8.webp",
+                                                    "http://localhost:4200/uploads/organizer/gallery_images/31atc82ulncrthul.webp",
+                                                    "http://localhost:4200/uploads/organizer/gallery_images/31atc82ulncrthxo.webp",
+                                                    "http://localhost:4200/uploads/organizer/gallery_images/31atc82ulncrthzo.webp"
+                                                ]
+                                            },
+                                            "content": {
+                                                "notification_status": 1,
+                                                "terms_conditions": "http://localhost:4200/v1/terms-and-conditions",
+                                                "privacy_policy": "http://localhost:4200/v1/privacy-policy",
+                                                "about_us": "http://localhost:4200/v1/about-us"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when user type not match",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid user type."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when page_no param missing.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'page_no'"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "customer-profile-details": {
+            "summary": "Customer profile details",
+            "description": "This API used to displayed customer profile details.",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When customer profile details displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "customer_id": "lejRej",
+                                            "first_name": "Bharat",
+                                            "last_name": "Ji",
+                                            "email": "bharat@gmail.com",
+                                            "event_count": 2,
+                                            "ticket_count": 0,
+                                            "organizer_count": 3,
+                                            "profile_image": "http://localhost:4200/uploads/customer/profile_picture/31auc6j3lmheb3s9.webp",
+                                            "content": {
+                                                "notification_status": 1,
+                                                "terms_conditions": "http://localhost:4200/v1/terms-and-conditions",
+                                                "privacy_policy": "http://localhost:4200/v1/privacy-policy",
+                                                "about_us": "http://localhost:4200/v1/about-us"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "scanner-profile-details": {
+            "summary": "Scanner profile details",
+            "description": "This API used to displayed scanner profile details.",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When scanner profile details displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "firstName": "shikha",
+                                            "lastName": "sharma",
+                                            "email": "shikha@gmail.com",
+                                            "profileImage": "https://passhubstorage.blob.core.windows.net/customer-profile-picture/3kqicglv2ckzpm.webp?sv=2023-11-03&st=2024-04-16T12%3A16%3A06Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=tiHyBo4blB17uKBtcOEM%2FFocloZGefrRBKIJP2XdPmM%3D"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "delete-customer-account": {
+            "summary": "Delete customer account",
+            "description": "This API used to deleted customer account.",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When customer account deleted successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "delete-organizer-account": {
+            "summary": "Delete organizer account",
+            "description": "This API used to deleted organizer account.",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizer account deleted successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "organizer-link-social-account": {
+            "summary": "Organizer link social account.",
+            "description": "Link social account",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "social_type",
+                                "social_key"
+                            ],
+                            "properties": {
+                                "social_type": {
+                                    "type": "number",
+                                    "description": "Social type (1:google, 2:facebook, 3:apple)",
+                                    "enum": [
+                                        1,2,3
+                                    ]
+                                },
+                                "social_key": {
+                                    "type": "string",
+                                    "description": "Enter social key",
+                                    "example": "abcd123xyz012"
+                                },
+                                "social_email": {
+                                    "type": "string",
+                                    "description": "Enter social email",
+                                    "example": "maxwell@gmail.com"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "Social account link successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": ["api key is missing."]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when social account already linked",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 175
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when enterd email already exist",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 117
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "customer-link-social-account": {
+            "summary": "Customer link social account.",
+            "description": "Link social account",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "social_type",
+                                "social_key"
+                            ],
+                            "properties": {
+                                "social_type": {
+                                    "type": "number",
+                                    "description": "Social type (1:google, 2:facebook, 3:apple)",
+                                    "enum": [
+                                        1,2,3
+                                    ]
+                                },
+                                "social_key": {
+                                    "type": "string",
+                                    "description": "Enter social key",
+                                    "example": "abcd123xyz012"
+                                },
+                                "social_email": {
+                                    "type": "string",
+                                    "description": "Enter social email",
+                                    "example": "maxwell@gmail.com"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "Social account link successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": ["api key is missing."]
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when social account already linked",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 175
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when enterd email already exist",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 117
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "customer-activities-counts": {
+            "summary": "Fetch customer activities counts",
+            "description": "This API used to fetch customer favourites event, organizer count and booking counts.",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When customer activities count fetched successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "event_count": 2,
+                                            "ticket_count": 0,
+                                            "organizer_count": 3
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "organizer-activities-counts": {
+            "summary": "Fetch organizer activities counts",
+            "description": "This API used to fetch organizer's events count.",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizer activities count fetched successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "event_count": 2
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-organizer-linked-accounts": {
+            "summary": "Get users linked social accounts.",
+            "description": "Return users linked social accounts",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "success response",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "description": "When organizer's social linked account fetch successfully.",
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Organizer's social linked account fetch successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "google_linked_status": 1,
+                                            "facebook_linked_status": 0
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when user type not match",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid user type."
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-customer-linked-accounts": {
+            "summary": "Get users linked social accounts.",
+            "description": "Return users linked social accounts",
+            "tags": [
+                "Profile"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "success response",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "description": "When customer's social linked account fetch successfully.",
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "customer's social linked account fetch successfully."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "google_linked_status": 1,
+                                            "facebook_linked_status": 0
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when user type not match",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Invalid user type."
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

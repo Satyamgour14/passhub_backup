@@ -1,0 +1,1009 @@
+{
+    "components": {
+        "change-password": {
+            "summary": "Change password.",
+            "description": "This is common api for all type of users.",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "old_password",
+                                "new_password"
+                            ],
+                            "properties": {
+                                "old_password": {
+                                    "type": "string",
+                                    "description": "Enter old password.",
+                                    "example": "oldPass@123"
+                                },
+                                "new_password": {
+                                    "type": "string",
+                                    "description": "Enter old password.",
+                                    "example": "newPass@123"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When password changed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "validation error response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when any field missing.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'old_password'"
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "": [
+                                                            "Must have required property 'new_password'"
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when old password not match.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "OLD_PASSWORD_NOT_MATCH"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "suggest-improvement": {
+            "summary": "Suggestion improvement.",
+            "description": "This API is used to save user suggestions.",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "description"
+                            ],
+                            "properties": {
+                                "description": {
+                                    "type": "string",
+                                    "description": "Enter suggestion here...."
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When user suggestion saved successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "validation error response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when any field missing.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'description'"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-notification-status": {
+            "summary": "Change notification status",
+            "description": "This API is used to change notification status.",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "notification_status"
+                            ],
+                            "properties": {
+                                "notification_status": {
+                                    "type": "integer",
+                                    "notification_status": "(1:enable, 2:disable)",
+                                    "enum": [
+                                        1,
+                                        2
+                                    ],
+                                    "example": "1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When notification changed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "validation error response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when any field missing.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'description'"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "constants-data": {
+            "summary": "Displayed constants value",
+            "description": "This API is used to displayed all required constants value.",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When gallery max upload limit displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "gallery_image_max_limit": 5,
+                                            "max_ticket_purchase_limit": 25
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "validation error response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when header missing",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Header is missing."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "get-currency-list": {
+            "summary": "Get currency list",
+            "description": "This API is used to fetch currency list.",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When currency list fetch successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": [
+                                            {
+                                                "id": "1",
+                                                "currency_code": "USD",
+                                                "currency_symbol": "$"
+                                            },
+                                            {
+                                                "id": "2",
+                                                "currency_code": "ETB",
+                                                "currency_symbol": "ብር"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "validation error response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when header missing",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": "100."
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "support": {
+            "summary": "Support",
+            "description": "This API is used to send queries to support",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "title",
+                                "description"
+                            ],
+                            "properties": {
+
+                                "title": {
+                                    "type": "string",
+                                    "description": "Enter title here...."
+                                },
+                                "description": {
+                                    "type": "string",
+                                    "description": "Enter description here...."
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "Your query send successfully",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+
+               
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expaired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "validation error response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when any field missing.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'title'"
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "": [
+                                                            "Must have required property 'description'"
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 213
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 214
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-language": {
+            "summary": "Change language",
+            "description": "This API is used to change language.",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "language"
+                            ],
+                            "properties": {
+                                "language": {
+                                    "type": "string",
+                                    "language": "(en:english, am:amhaic)",
+                                    "enum": [
+                                        "en",
+                                        "am"
+                                    ],
+                                    "example": "en"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When language changed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "validation error response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when any field missing.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'description'"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "fetch-privacy-policy": {
+            "summary": "fetch privacy policy.",
+            "description": "This API used to fetch URL of privacy-policy.",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "app_type",
+                    "description": "Select app type (customer, organizer, scanner)",
+                    "example": "customer",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "language",
+                    "description": "Select language (en:english, am:amharic)",
+                    "example": "en",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "success response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "pageUrl": "http://localhost:4200/v1/privacy-policy/customer/en"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": "102"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "fetch-term-condition": {
+            "summary": "fetch static contents.",
+            "description": "This API used to fetch URL of term & condition.",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "app_type",
+                    "description": "Select app type (customer, organizer, scanner)",
+                    "example": "customer",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "language",
+                    "description": "Select language (en:english, am:amharic)",
+                    "example": "en",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "success response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "pageUrl": "http://localhost:4200/v1/terms-and-conditions/customer/en"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": "102"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "fetch-about-us": {
+            "summary": "fetch static contents.",
+            "description": "This API used to fetch URL of term & condition.",
+            "tags": [
+                "Settings"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "app_type",
+                    "description": "Select app type (customer, organizer, scanner)",
+                    "example": "customer",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "language",
+                    "description": "Select language (en:english, am:amharic)",
+                    "example": "en",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "success response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "pageUrl": "http://localhost:4200/v1/about-us/customer/en"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": "102"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

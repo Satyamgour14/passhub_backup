@@ -1,0 +1,21 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+
+    return knex.raw(`DROP PROCEDURE IF EXISTS set_qrcode_scanned`)
+        .then(() => {
+            return knex.raw(`CREATE PROCEDURE set_qrcode_scanned(IN secretCodeValue VARCHAR(100), IN scannedAtValue DATETIME) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER UPDATE users_tickets SET is_scanned = 1, scanned_at = scannedAtValue WHERE unique_record_id = secretCodeValue`
+            );
+        });
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+    return knex.raw((`DROP PROCEDURE set_qrcode_scanned`)
+    )
+};

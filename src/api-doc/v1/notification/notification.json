@@ -1,0 +1,291 @@
+{
+    "components": {
+        "fetch-notification-list": {
+            "summary": "Notification list",
+            "description": "This API used to fetch notification list.",
+            "tags": [
+                "Notification"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "fetchType",
+                    "required": true,
+                    "schema": {
+                        "type": "number",
+                        "enum": [
+                            0,
+                            1
+                        ]
+                    },
+                    "description": "0:older,1:newer"
+                },
+                {
+                    "in": "query",
+                    "name": "rowKey",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When notification list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "notification_list": [
+                                                {
+                                                    "rowKey": "8267991211482",
+                                                    "notificationImageUrl": "https://passhubstorage.blob.core.windows.net/organizer-event-cover-images/fhcrm18m3o9ad4e.webp?sv=2024-05-04&st=2024-11-19T09%3A32%3A32Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=my8Vdpk9ENj2ZnPkoJd%2F0zsgN1xpjELnued5msFaw8s%3D",
+                                                    "referenceId": "xboYKe",
+                                                    "clickAction": "EventDetailsScreen-id",
+                                                    "description": "A new event Happy Men&#x27;s Day is created by your favourite organiser",
+                                                    "segment": "fav-org-3",
+                                                    "readStatus": 0,
+                                                    "createdAt": "2024-11-19T09:33:09.9144613Z"
+                                                },
+                                                {
+                                                   "rowKey": "8268066010488",
+                                                    "notificationImageUrl": "https://passhubstorage.blob.core.windows.net/organizer-event-cover-images/fhcr131jm3n0rrws.webp?sv=2024-05-04&st=2024-11-18T12%3A46%3A16Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=lAZe%2F7w%2BkpcLPZLUkkz5ffXAT6xqb%2Fs6AzPrmrPf4Mc%3D",
+                                                    "referenceId": "9avgmb",
+                                                    "clickAction": "EventDetailsScreen-id",
+                                                    "description": "A new event Multicast Event For Each Segment is created by your favourite organiser",
+                                                    "segment": "fav-org-3",
+                                                    "readStatus": 1,
+                                                    "createdAt": "2024-11-18T12:46:30.6472832Z"
+                                                }
+                                            ],
+                                            "continuationToken": "eyJuZXh0UGFydGl0aW9uS2V5IjoiMSE0IU1RLS0iLCJuZXh0Um93S2V5IjoiMSEzNiFabUYyTFc5eVp5MXVaWGN0WlhabGJuUXRkakV0TVMwek5BLS0ifQ=="
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Header is missing",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Provided device type not allowed",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid API key",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "When access token not provided",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Invalid access Token",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "update-notification-read-status": {
+            "summary": "update notification status to read",
+            "description": "This API used to update notification status unread to read.",
+            "tags": [
+                "Notification"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "rowKey",
+                                "createdAt"
+                            ],
+                            "properties": {
+                                "rowKey": {
+                                    "type": "integer",
+                                    "description": "Enter rowKey",
+                                    "example": "8267991211482"
+                                },
+                                "createdAt": {
+                                    "type": "string",
+                                    "description": "Enter created at time from list",
+                                    "example": "2024-11-18T12:46:29.511Z"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "responses": {
+                "200": {
+                    "description": "When notification read status update successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": "200"
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'notificationId'"
+                                            },
+                                            "data": {
+                                                "fields": {
+                                                    "": [
+                                                        "Must have required property 'notificationId'"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'segmentName'"
+                                            },
+                                            "data": {
+                                                "fields": {
+                                                    "": [
+                                                        "Must have required property 'segmentName'"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token empty.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

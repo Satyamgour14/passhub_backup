@@ -1,0 +1,141 @@
+{
+    "components": {
+        "organizer-details": {
+            "summary": "Organizer details",
+            "description": "This API used to display organizer details.",
+            "tags": [
+                "Organizers"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "organizer_id",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "example": ""
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizer details displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "organizer_id": "penRe7",
+                                            "organization_name": "ankur_organization",
+                                            "first_name": "Ankur",
+                                            "last_name": "Mishra",
+                                            "email": "ankur@gmail.com",
+                                            "events_count": 5,
+                                            "favourite_status": 1,
+                                            "bio": "Event Planning and Silent Disco Hire Services. Planning parties and providing top of the range LED Silent Disco Headphone hire throughout the Midlands and UK.",
+                                            "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucb6xlmrhx6mm.webp",
+                                            "gallery_images": [
+                                                "http://localhost:4200/uploads/organizer/gallery_images/31aucb6xlmrhx6mx.webp",
+                                                "http://localhost:4200/uploads/organizer/gallery_images/31aucb6xlmrhx6ry.webp"
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 159
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {}
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

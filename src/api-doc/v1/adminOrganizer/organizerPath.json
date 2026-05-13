@@ -1,0 +1,807 @@
+{
+    "components": {
+        "admin-organizers": {
+            "summary": "Admin organizers",
+            "description": "This API is used for showing organizers list.",
+            "tags": [
+                "adminOrganizer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "pageNo",
+                    "description": "Enter page no.",
+                    "example": "1",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "search",
+                    "description": "Enter search value",
+                    "example": "",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "orderBy",
+                    "description": "Enter orderBy column name [userId(default), name, email, organizationName]",
+                    "example": "email",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "order",
+                    "description": "Select order type (ascending(default), descending)",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "asc",
+                            "desc"
+                        ]
+                    },
+                    "example": "asc"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizer list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "organizerList": [
+                                                {
+                                                    "id": "lejRej",
+                                                    "name": "stiven smith",
+                                                    "email": "uniqueuser@gmail.com",
+                                                    "address": "Vijay Nagar, Indore, Madhya Pradesh, India, 452010",
+                                                    "contact": "+91 9876543210",
+                                                    "organizationName": "boom events & celebrations",
+                                                    "status": 1,
+                                                    "image": "http://localhost:4200/image/default_user.png"
+                                                },
+                                                {
+                                                    "id": "mep2bM",
+                                                    "name": "Raj",
+                                                    "email": "raj@mailinator.com",
+                                                    "address": "Vijay Nagar, Indore, Madhya Pradesh, India, 452010",
+                                                    "contact": "+91 8784888485",
+                                                    "organizationName": "Abhi organization service",
+                                                    "status": 1,
+                                                    "image": "https://passhubstorage.blob.core.windows.net/organizer-profile-picture/6bqkfslwevt95i.webp?sv=2023-11-03&st=2024-05-20T11%3A27%3A25Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=ut%2BDjFku%2BL%2F5U4fS7gUsjUV9v09xPvMuixk8JoEPZHo%3D"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-organizer-details": {
+            "summary": "Admin organizer details",
+            "description": "This API is used for showing organizer details.",
+            "tags": [
+                "adminOrganizer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "organizerId",
+                    "description": "Enter organizer id",
+                    "example": "lejRej",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizer details displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "id": "lejRej",
+                                            "name": "Abhi Jain",
+                                            "email": "abhi@mailinator.com",
+                                            "address": "Vijay Nagar, Indore, Madhya Pradesh, India, 452010",
+                                            "contact": "+91 8785487454",
+                                            "organizationName": "Abhi organization service",
+                                            "paymentAmount": 4100,
+                                            "favouriteCount": 2,
+                                            "image": "https://passhubstorage.blob.core.windows.net/organizer-profile-picture/6bq73rlvvz239b.webp?sv=2023-11-03&st=2024-05-07T05%3A50%3A38Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=QQ6UftIOFYRtp7gTvkf4aeX1WZzeymLzs1ud8lLufBY%3D"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid organizer id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 159
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-organizer-favourites": {
+            "summary": "Admin organizer favourites",
+            "description": "This API is used for showing organizer favourite customer list.",
+            "tags": [
+                "adminOrganizer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "pageNo",
+                    "description": "Enter page no.",
+                    "example": "1",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "path",
+                    "name": "organizerId",
+                    "description": "Enter organizer id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizer favourite customer list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "favouriteCount": 2,
+                                            "loadMore": false,
+                                            "favouriteList": [
+                                                {
+                                                    "id": "xbojag",
+                                                    "name": "Shubham Sameliya",
+                                                    "email": "shubham@mailinator.com",
+                                                    "joinEvent": 0,
+                                                    "upcomingEvents": 0,
+                                                    "favouriteCount": 1,
+                                                    "image": "https://passhubstorage.blob.core.windows.net/customer-profile-picture/6bqef5lvyzy4m1.webp?sv=2023-11-03&st=2024-05-09T08%3A38%3A49Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=2yEfnQdgvKJ76ABaJzezqrUIWBHSxGo%2FNJQIKz0axNo%3D"
+                                                },
+                                                {
+                                                    "id": "penRe7",
+                                                    "name": "Ankur Sharma",
+                                                    "email": "ankur@mailinator.com",
+                                                    "joinEvent": 2,
+                                                    "upcomingEvents": 2,
+                                                    "favouriteCount": 1,
+                                                    "image": "https://passhubstorage.blob.core.windows.net/customer-profile-picture/6bqkq0lvw7usp2.webp?sv=2023-11-03&st=2024-05-07T09%3A56%3A54Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=fc0ilFS0yUBy5prUbKMzRi1vpn0elJy2oWXRiV6S1Gc%3D"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid organizer id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 159
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-organizer-transactions": {
+            "summary": "Admin organizer transactions",
+            "description": "This API is used for showing organizer transactions list.",
+            "tags": [
+                "adminOrganizer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "pageNo",
+                    "description": "Enter page no.",
+                    "example": "1",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "path",
+                    "name": "organizerId",
+                    "description": "Enter organizer id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizer transactions list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "transactionCount": 3,
+                                            "loadMore": false,
+                                            "transactionList": [
+                                                {
+                                                    "id": "xbojag",
+                                                    "totalAmount": 600,
+                                                    "transactionDatetime": "2024-05-10T12:21:51.000Z"
+                                                },
+                                                {
+                                                    "id": "penRe7",
+                                                    "totalAmount": 600,
+                                                    "transactionDatetime": "2024-05-10T12:20:20.000Z"
+                                                },
+                                                {
+                                                    "id": "vbmOeY",
+                                                    "totalAmount": 850,
+                                                    "transactionDatetime": "2024-05-09T13:24:38.000Z"
+                                                },
+                                                {
+                                                    "id": "nel5aK",
+                                                    "totalAmount": 600,
+                                                    "transactionDatetime": "2024-05-08T14:15:33.000Z"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid organizer id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 159
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-organizer-staff": {
+            "summary": "Admin organizer staff",
+            "description": "This API is used for showing organizer staff list.",
+            "tags": [
+                "adminOrganizer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "pageNo",
+                    "description": "Enter page no.",
+                    "example": "1",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "path",
+                    "name": "organizerId",
+                    "description": "Enter organizer id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizer staff list displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "staffCount": 1,
+                                            "loadMore": false,
+                                            "staffList": [
+                                                {
+                                                    "id": "mbk5ez",
+                                                    "name": "Anupam Sharma",
+                                                    "email": "anupam@mailinator.com",
+                                                    "role": 3,
+                                                    "image": "https://passhubstorage.blob.core.windows.net/organizer-profile-picture/6bq8lplvw0e4to.webp?sv=2023-11-03&st=2024-05-07T06%3A28%3A01Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=EMWpeWdVRX3POzk8ckHGpZ%2FCrPsdhZAF1VdXob5U%2B2U%3D"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid organizer id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 159
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "admin-organizer-status": {
+            "summary": "Admin organizer change active status",
+            "description": "This API is used for change organizer active/inactive status.",
+            "tags": [
+                "adminOrganizer"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "organizerId",
+                    "description": "Enter organizer id",
+                    "example": "lejRej",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizer status changed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "description": "Invalid organizer id",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 159
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Organization event is active, can't change status",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 216
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "description": "Organization all event fund not release, can't change status",
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 217
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

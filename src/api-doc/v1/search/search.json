@@ -1,0 +1,765 @@
+{
+    "components": {
+        "search-organizers": {
+            "summary": "Search organizers",
+            "description": "This API used to display organizers data.",
+            "tags": [
+                "Search"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "search",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    },
+                    "description": "Search by organization name"
+                },
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "fetchOrganizerType",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "null",
+                            "1",
+                            "2",
+                            "3"
+                        ]
+                    },
+                    "description": "Select default: categorized, 1:Popular organizers, 2:New trending organizers or 3:New organizers"
+                },
+                {
+                    "in": "query",
+                    "name": "distance_from",
+                    "required": false,
+                    "schema": {
+                        "type": "number"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "distance_to",
+                    "required": false,
+                    "schema": {
+                        "type": "number"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "latitude",
+                    "required": false,
+                    "schema": {
+                        "type": "number"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "longitude",
+                    "required": false,
+                    "schema": {
+                        "type": "number"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When organizers responses displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "popular_organizers": {
+                                                        "organizer_list": [
+                                                            {
+                                                                "id": "penRe7",
+                                                                "first_name": "Ankur",
+                                                                "last_name": "Mishra",
+                                                                "organization_name": "ankur_organization",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 3,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucb6xlmrhx6mm.webp"
+                                                            },
+                                                            {
+                                                                "id": "xbojag",
+                                                                "first_name": "Raj",
+                                                                "last_name": "Choudhary",
+                                                                "organization_name": "Raj organization club",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 2,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt234iz.webp"
+                                                            },
+                                                            {
+                                                                "id": "mep2bM",
+                                                                "first_name": "Abhilash",
+                                                                "last_name": "Singh",
+                                                                "organization_name": "Abhilash organization club",
+                                                                "favourite_status": 0,
+                                                                "favourites_count": 1,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt2687u.webp"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "new_trending_organizers": {
+                                                        "organizer_list": [
+                                                            {
+                                                                "id": "penRe7",
+                                                                "first_name": "Ankur",
+                                                                "last_name": "Mishra",
+                                                                "organization_name": "ankur_organization",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 3,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucb6xlmrhx6mm.webp"
+                                                            },
+                                                            {
+                                                                "id": "xbojag",
+                                                                "first_name": "Raj",
+                                                                "last_name": "Choudhary",
+                                                                "organization_name": "Raj organization club",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 2,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt234iz.webp"
+                                                            },
+                                                            {
+                                                                "id": "mep2bM",
+                                                                "first_name": "Abhilash",
+                                                                "last_name": "Singh",
+                                                                "organization_name": "Abhilash organization club",
+                                                                "favourite_status": 0,
+                                                                "favourites_count": 1,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt2687u.webp"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "new_organizers": {
+                                                        "organizer_list": [
+                                                            {
+                                                                "id": "mep2bM",
+                                                                "first_name": "Abhilash",
+                                                                "last_name": "Singh",
+                                                                "organization_name": "Abhilash organization club",
+                                                                "favourite_status": 0,
+                                                                "favourites_count": 1,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt2687u.webp"
+                                                            },
+                                                            {
+                                                                "id": "xbojag",
+                                                                "first_name": "Raj",
+                                                                "last_name": "Choudhary",
+                                                                "organization_name": "Raj organization club",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 2,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt234iz.webp"
+                                                            },
+                                                            {
+                                                                "id": "penRe7",
+                                                                "first_name": "Ankur",
+                                                                "last_name": "Mishra",
+                                                                "organization_name": "ankur_organization",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 3,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucb6xlmrhx6mm.webp"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "loadMore": false,
+                                                    "popular_organizers": {
+                                                        "organizer_list": [
+                                                            {
+                                                                "id": "penRe7",
+                                                                "first_name": "Ankur",
+                                                                "last_name": "Mishra",
+                                                                "organization_name": "ankur_organization",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 3,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucb6xlmrhx6mm.webp"
+                                                            },
+                                                            {
+                                                                "id": "xbojag",
+                                                                "first_name": "Raj",
+                                                                "last_name": "Choudhary",
+                                                                "organization_name": "Raj organization club",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 2,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt234iz.webp"
+                                                            },
+                                                            {
+                                                                "id": "mep2bM",
+                                                                "first_name": "Abhilash",
+                                                                "last_name": "Singh",
+                                                                "organization_name": "Abhilash organization club",
+                                                                "favourite_status": 0,
+                                                                "favourites_count": 1,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt2687u.webp"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "loadMore": false,
+                                                    "new_trending_organizers": {
+                                                        "organizer_list": [
+                                                            {
+                                                                "id": "penRe7",
+                                                                "first_name": "Ankur",
+                                                                "last_name": "Mishra",
+                                                                "organization_name": "ankur_organization",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 3,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucb6xlmrhx6mm.webp"
+                                                            },
+                                                            {
+                                                                "id": "xbojag",
+                                                                "first_name": "Raj",
+                                                                "last_name": "Choudhary",
+                                                                "organization_name": "Raj organization club",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 2,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt234iz.webp"
+                                                            },
+                                                            {
+                                                                "id": "mep2bM",
+                                                                "first_name": "Abhilash",
+                                                                "last_name": "Singh",
+                                                                "organization_name": "Abhilash organization club",
+                                                                "favourite_status": 0,
+                                                                "favourites_count": 1,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt2687u.webp"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "loadMore": false,
+                                                    "new_organizers": {
+                                                        "organizer_list": [
+                                                            {
+                                                                "id": "mep2bM",
+                                                                "first_name": "Abhilash",
+                                                                "last_name": "Singh",
+                                                                "organization_name": "Abhilash organization club",
+                                                                "favourite_status": 0,
+                                                                "favourites_count": 1,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt2687u.webp"
+                                                            },
+                                                            {
+                                                                "id": "xbojag",
+                                                                "first_name": "Raj",
+                                                                "last_name": "Choudhary",
+                                                                "organization_name": "Raj organization club",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 2,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucg4xlmt234iz.webp"
+                                                            },
+                                                            {
+                                                                "id": "penRe7",
+                                                                "first_name": "Ankur",
+                                                                "last_name": "Mishra",
+                                                                "organization_name": "ankur_organization",
+                                                                "favourite_status": 1,
+                                                                "favourites_count": 3,
+                                                                "organizer_picture": "http://localhost:4200/uploads/organizer/profile_picture/31aucb6xlmrhx6mm.webp"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "search-events": {
+            "summary": "Search events",
+            "description": "This API used to display events data.",
+            "tags": [
+                "Search"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "search",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    },
+                    "description": "Search by events name & address"
+                },
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "required": false,
+                    "schema": {
+                        "type": "integer"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "distance_from",
+                    "required": false,
+                    "schema": {
+                        "type": "number"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "distance_to",
+                    "required": false,
+                    "schema": {
+                        "type": "number"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "start_date",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    },
+                    "description": "Format: YYYY-MM-DD"
+                },
+                {
+                    "in": "query",
+                    "name": "end_date",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    },
+                    "description": "Format: YYYY-MM-DD"
+                },
+                {
+                    "in": "query",
+                    "name": "event_type",
+                    "required": false,
+                    "schema": {
+                        "type": "integer",
+                        "enum": [
+                            "0",
+                            "1"
+                        ]
+                    },
+                    "description": "Select 0: free, 1: paid"
+                },
+                {
+                    "in": "query",
+                    "name": "fetchEventType",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "null",
+                            "1",
+                            "2",
+                            "3"
+                        ]
+                    },
+                    "description": "Select default:trending, 1: nearby, 2: based on view, 3:organizer's event"
+                },
+                {
+                    "in": "query",
+                    "name": "organizationId",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    },
+                    "description": "Required when fetch organizer's events "
+                },
+                {
+                    "in": "query",
+                    "name": "stagingStatus",
+                    "required": false,
+                    "schema": {
+                        "type": "integer",
+                        "enum": [
+                            "1",
+                            "2"
+                        ]
+                    },
+                    "description": "Required when fetch organizer's events (1:Upcoming, 2:Past)"
+                },
+                {
+                    "in": "query",
+                    "name": "latitude",
+                    "required": false,
+                    "schema": {
+                        "type": "number"
+                    }
+                },
+                {
+                    "in": "query",
+                    "name": "longitude",
+                    "required": false,
+                    "schema": {
+                        "type": "number"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When search events responses displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "loadMore": false,
+                                                    "event_list": [
+                                                        {
+                                                            "id": "mbk5ez",
+                                                            "event_name": "Classical Music Concert Events",
+                                                            "event_type": 1,
+                                                            "start_date": "2024-03-26",
+                                                            "end_date": "2024-03-26",
+                                                            "time_zone": "UTC +5:00",
+                                                            "tickets_booking_percentage": 0,
+                                                            "address": " 502, 503 & 504 Krishna Tower, Main Rd, above ICICI Bank, Pipliyahana, Indore, Madhya Pradesh 452016",
+                                                            "favourite_status": 0,
+                                                            "currency_id": 1,
+                                                            "min_price": 150,
+                                                            "max_price": 250,
+                                                            "cover_image": "https://passhubstorage.blob.core.windows.net/organizer-event-cover-images/31atccdhltwzp2fp.webp?sv=2023-11-03&st=2024-03-18T13%3A36%3A49Z&se=9999-12-31T00%3A00%3A00Z&sr=b&sp=rd&sig=zKR1ZZdoom32CPLqSzX5BUSd1Nct4bA5eLMIRBSdlU8%3D",
+                                                            "distance": 4.27
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "loadMore": false,
+                                                    "event_list": [
+                                                        {
+                                                            "id": "lejRej",
+                                                            "event_name": "Sattu Club New",
+                                                            "event_type": 1,
+                                                            "start_date": "2023-09-14",
+                                                            "end_date": "2023-09-15",
+                                                            "address": "Bicholi Mardana, Indore",
+                                                            "favourite_status": 1,
+                                                            "min_price": 100,
+                                                            "max_price": 500,
+                                                            "cover_image": "http://localhost:4200/uploads/organizer/event_cover_images/31auc7emlmhevw91.webp"
+                                                        },
+                                                        {
+                                                            "id": "mbk5ez",
+                                                            "event_name": "Big show events",
+                                                            "event_type": 1,
+                                                            "start_date": "2023-09-16",
+                                                            "end_date": "2023-09-16",
+                                                            "address": "Vijay Nagar, Indore",
+                                                            "favourite_status": 0,
+                                                            "min_price": 100,
+                                                            "max_price": 500,
+                                                            "cover_image": "http://localhost:4200/uploads/organizer/event_cover_images/31auc7emlmhf8o63.webp"
+                                                        },
+                                                        {
+                                                            "id": "vbmOeY",
+                                                            "event_name": "Big events clubs",
+                                                            "event_type": 1,
+                                                            "start_date": "2023-09-18",
+                                                            "end_date": "2023-09-19",
+                                                            "address": "Vijay Nagar, Indore",
+                                                            "favourite_status": 1,
+                                                            "min_price": 100,
+                                                            "max_price": 500,
+                                                            "cover_image": "http://localhost:4200/uploads/organizer/event_cover_images/31auc8kwlmhh0ixw.webp"
+                                                        },
+                                                        {
+                                                            "id": "nel5aK",
+                                                            "event_name": "Big events club",
+                                                            "event_type": 0,
+                                                            "start_date": "2023-09-18",
+                                                            "end_date": "2023-09-19",
+                                                            "address": "Vijay Nagar, Indore",
+                                                            "favourite_status": 0,
+                                                            "min_price": 100,
+                                                            "max_price": 500,
+                                                            "cover_image": "http://localhost:4200/uploads/organizer/event_cover_images/31auc8kwlmhh073x.webp"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": null
+                                            },
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 200
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "loadMore": false,
+                                                    "event_list": [
+                                                        {
+                                                            "id": "lejRej",
+                                                            "event_name": "Sattu Club New",
+                                                            "event_type": 1,
+                                                            "start_date": "2023-10-14",
+                                                            "end_date": "2023-10-15",
+                                                            "address": "Bicholi Mardana, Indore",
+                                                            "favourite_status": 1,
+                                                            "min_price": 100,
+                                                            "max_price": 500,
+                                                            "cover_image": "http://192.168.1.92:4200/uploads/organizer/event_cover_images/31auc7emlmhevw91.webp"
+                                                        },
+                                                        {
+                                                            "id": "mbk5ez",
+                                                            "event_name": "Big show events",
+                                                            "event_type": 1,
+                                                            "start_date": "2023-10-16",
+                                                            "end_date": "2023-10-16",
+                                                            "address": "Vijay Nagar, Indore",
+                                                            "favourite_status": 1,
+                                                            "min_price": 100,
+                                                            "max_price": 500,
+                                                            "cover_image": "http://192.168.1.92:4200/uploads/organizer/event_cover_images/31auc7emlmhf8o63.webp"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "When having validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 100
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 101
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 104
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "integer",
+                                                "example": 103
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

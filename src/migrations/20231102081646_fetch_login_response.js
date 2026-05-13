@@ -1,0 +1,21 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function(knex) {
+    return knex.raw(`DROP PROCEDURE IF EXISTS fetch_login_response`)
+    .then(() => {
+        return knex.raw(`CREATE PROCEDURE fetch_login_response(IN user_id INT(10)) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+
+        SELECT u.id, u.user_type, u.email, u.latitude, u.longitude, u.device_id, u.user_image_relative_path, u.forgot_pass_code, sm.organization_id FROM users u LEFT JOIN organizer_staff_members sm ON u.id = sm.member_user_id WHERE u.id = user_id;`);
+    })
+  
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function(knex) {
+    return knex.raw(`DROP PROCEDURE fetch_login_response`)
+};

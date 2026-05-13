@@ -1,0 +1,236 @@
+{
+    "components": {
+        "admin-statistics": {
+            "summary": "Get dashboard details.",
+            "description": "This API use to fetch dashboard details.",
+            "tags": [
+                "Admin"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "When dashboard details fetched successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "events_count": 5,
+                                            "organizers_count": 14,
+                                            "customers_count": 13
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Invalid Api Key",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 102
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 104
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "string",
+                                                "example": 100
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "change-password": {
+            "summary": "Change password.",
+            "description": "Admin Change Password.",
+            "tags": [
+                "Admin"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "old_password",
+                                "new_password"
+                            ],
+                            "properties": {
+                                "old_password": {
+                                    "type": "string",
+                                    "description": "Enter old password.",
+                                    "example": "oldPass@123"
+                                },
+                                "new_password": {
+                                    "type": "string",
+                                    "description": "Enter new password.",
+                                    "example": "newPass@123"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When password changed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when authentication token expired.",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Invalid Token."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "description": "when auth token missing from headers",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "A token is required for authentication."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "validation error response.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "when header missing",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Header is missing."
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when any field missing.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "must have required property 'old_password'"
+                                            },
+                                            "data": {
+                                                "type": "object",
+                                                "example": {
+                                                    "fields": {
+                                                        "": [
+                                                            "Must have required property 'new_password'"
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "object",
+                                        "description": "when old password not match.",
+                                        "properties": {
+                                            "message": {
+                                                "type": "string",
+                                                "example": "OLD_PASSWORD_NOT_MATCH"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

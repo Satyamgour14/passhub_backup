@@ -1,0 +1,27 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function(knex) {
+    return knex.raw(`DROP PROCEDURE IF EXISTS fetch_customer_pending_tickets`)
+    .then(() => {
+        return knex.raw(`CREATE PROCEDURE fetch_customer_pending_tickets(
+            IN userId INT,
+            IN bookingStatus INT
+            ) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+        BEGIN
+            SELECT booking_id, event_id, event_ticket_type_id
+            FROM users_bookings
+            WHERE user_id = userId AND booking_status = bookingStatus ORDER BY booking_id DESC LIMIT 1;
+        END`);
+    });
+};
+
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function(knex) {
+    return knex.raw((`DROP PROCEDURE fetch_customer_pending_tickets`));
+};

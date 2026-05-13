@@ -1,0 +1,157 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+    return knex.raw(`DROP PROCEDURE IF EXISTS get_all_event_list`)
+        .then(() => {
+            return knex.raw(`CREATE PROCEDURE get_all_event_list(IN eventStatusValue VARCHAR(2), IN fetchCount VARCHAR(2), IN searchValue VARCHAR(100), IN startDateValue VARCHAR(20), IN endDateValue VARCHAR(20), IN fundReleaseValue VARCHAR(2), IN organizerIdValue VARCHAR(20), IN pastOrUpcommingValue VARCHAR(2), IN startValue VARCHAR(20), IN limitValue VARCHAR(20)) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER BEGIN
+            DECLARE sql_query TEXT;
+        
+            IF fetchCount = 1 THEN
+        
+                SET @sql_query = 'SELECT COUNT(events.id) AS event_count ';
+            ELSE
+        
+                SET @sql_query = '
+                    SELECT 
+                        events.id,
+                        events.event_name,
+                        events.address as location,
+                        IFNULL(MIN(events_tickets.price), 0) min_price,
+                        IFNULL(MAX(events_tickets.price), 0) max_price,
+                        CONCAT(
+                            IFNULL(MIN(events_tickets.price), 0),
+                            " - ",
+                            IFNULL(MAX(events_tickets.price), 0)
+                        ) price_range,
+                        SUM(events_tickets.price * events_tickets.booked_quantity) AS total_sales,
+                        CONCAT(events.start_at, " - ", events.end_at) timing,
+                        CONCAT(DATE_FORMAT(events.start_date, "%d-%m-%Y"), " ", events.start_at) start_date,
+                        CONCAT(DATE_FORMAT(events.end_date, "%d-%m-%Y"), " ", events.end_at) end_date,
+                        events.fund_released,
+                        CONCAT(users.first_name, " ", users.last_name) user_name,
+                        events.cover_image 
+                    ';
+            END IF;
+        
+            SET @sql_query = CONCAT(@sql_query, 'FROM events LEFT JOIN users ON users.id = events.organizer_id ');
+        
+            IF fetchCount != 1 THEN
+                SET @sql_query = CONCAT(@sql_query, 'LEFT JOIN events_tickets ON events_tickets.event_id = events.id 
+                                            WHERE events.status = ', eventStatusValue ,' AND events.is_deleted = 0 ');
+            END IF;
+            
+            IF startDateValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND events.start_date >= '", startDateValue, "' ");
+            END IF;   
+            
+            IF endDateValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND events.end_date <= '", endDateValue, "' ");
+            END IF;
+            
+            IF searchValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND (events.event_name LIKE '%", searchValue, "%' COLLATE utf8mb4_general_ci OR users.first_name LIKE '%", searchValue, "%' OR users.last_name LIKE '%", searchValue, "%' )");                                    
+            END IF;
+            
+            IF fundReleaseValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND events.fund_released = '", fundReleaseValue, "' ");
+            END IF;
+            
+            IF organizerIdValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND events.organizer_id = '", organizerIdValue, "' ");
+            END IF;
+            
+            IF fetchCount != 1 THEN                  
+                SET @sql_query = CONCAT(@sql_query, " GROUP BY events.id ORDER BY events.ticket_purchase_end_date DESC");
+            END IF;
+            
+            IF fetchCount != 1 THEN
+                SET @sql_query = CONCAT(@sql_query, ' LIMIT ', limitValue, ' OFFSET ', startValue ,' ');
+            END IF;
+        
+            PREPARE final_query FROM @sql_query;
+            EXECUTE final_query;
+            DEALLOCATE PREPARE final_query;
+        END`);
+        })
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+    return knex.raw(`DROP PROCEDURE get_all_event_list`)
+        .then(() => {
+            return knex.raw(`CREATE PROCEDURE get_all_event_list(IN eventStatusValue VARCHAR(2), IN fetchCount VARCHAR(2), IN searchValue VARCHAR(100), IN startDateValue VARCHAR(20), IN endDateValue VARCHAR(20), IN fundReleaseValue VARCHAR(2), IN organizerIdValue VARCHAR(20), IN pastOrUpcommingValue VARCHAR(2), IN startValue VARCHAR(20), IN limitValue VARCHAR(20)) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER BEGIN
+            DECLARE sql_query TEXT;
+        
+            IF fetchCount = 1 THEN
+        
+                SET @sql_query = 'SELECT COUNT(events.id) AS event_count ';
+            ELSE
+        
+                SET @sql_query = '
+                    SELECT 
+                        events.id,
+                        events.event_name,
+                        events.address as location,
+                        IFNULL(MIN(events_tickets.price), 0) min_price,
+                        IFNULL(MAX(events_tickets.price), 0) max_price,
+                        CONCAT(
+                            IFNULL(MIN(events_tickets.price), 0),
+                            " - ",
+                            IFNULL(MAX(events_tickets.price), 0)
+                        ) price_range,
+                        SUM(events_tickets.price * events_tickets.booked_quantity) AS total_sales,
+                        CONCAT(events.start_at, " - ", events.end_at) timing,
+                        CONCAT(DATE_FORMAT(events.start_date, "%d-%m-%y"), " ", events.start_at) start_date,
+                        CONCAT(DATE_FORMAT(events.end_date, "%d-%m-%y"), " ", events.end_at) end_date,
+                        events.fund_released,
+                        CONCAT(users.first_name, " ", users.last_name) user_name,
+                        events.cover_image 
+                    ';
+            END IF;
+        
+            SET @sql_query = CONCAT(@sql_query, 'FROM events LEFT JOIN users ON users.id = events.organizer_id ');
+        
+            IF fetchCount != 1 THEN
+                SET @sql_query = CONCAT(@sql_query, 'LEFT JOIN events_tickets ON events_tickets.event_id = events.id 
+                                            WHERE events.status = ', eventStatusValue ,' AND events.is_deleted = 0 ');
+            END IF;
+            
+            IF startDateValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND events.start_date >= '", startDateValue, "' ");
+            END IF;   
+            
+            IF endDateValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND events.end_date <= '", endDateValue, "' ");
+            END IF;
+            
+            IF searchValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND (events.event_name LIKE '%", searchValue, "%' COLLATE utf8mb4_general_ci OR users.first_name LIKE '%", searchValue, "%' OR users.last_name LIKE '%", searchValue, "%' )");                                    
+            END IF;
+            
+            IF fundReleaseValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND events.fund_released = '", fundReleaseValue, "' ");
+            END IF;
+            
+            IF organizerIdValue != '' THEN
+                SET @sql_query = CONCAT(@sql_query, " AND events.organizer_id = '", organizerIdValue, "' ");
+            END IF;
+            
+            IF fetchCount != 1 THEN                  
+                SET @sql_query = CONCAT(@sql_query, " GROUP BY events.id ORDER BY events.id DESC");
+            END IF;
+            
+            IF fetchCount != 1 THEN
+                SET @sql_query = CONCAT(@sql_query, ' LIMIT ', limitValue, ' OFFSET ', startValue ,' ');
+            END IF;
+        
+            PREPARE final_query FROM @sql_query;
+            EXECUTE final_query;
+            DEALLOCATE PREPARE final_query;
+        END`);
+        })
+};

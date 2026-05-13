@@ -1,0 +1,561 @@
+{
+    "components": {
+        "ticket-list": {
+            "summary": "Ticket List",
+            "description": "This API use for get ticket list",
+            "tags": [
+                "customerTicket"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "fetchTicketType",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "1",
+                            "2",
+                            "3"
+                        ]
+                    },
+                    "description": "Select default: , 1:all, 2: upcoming 3: past"
+                },
+                {
+                    "in": "query",
+                    "name": "transactionDate",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    },
+                    "description": "Format: YYYY-MM-DD",
+                    "example": "2024-04-16"
+                },
+                {
+                    "in": "query",
+                    "name": "page_no",
+                    "required": false,
+                    "example": 1,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When ticket get successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "ticketCount": 1,
+                                            "loadMore": false,
+                                            "ticketList": [
+                                                {
+                                                    "bookingId": "lejRej",
+                                                    "eventName": "new --> water park tour",
+                                                    "startDate": "2024-04-20",
+                                                    "endDate": "2024-04-22",
+                                                    "eventStartAt": "06:00:00",
+                                                    "eventEndAt": "12:00:00",
+                                                    "totalQuantity": 2,
+                                                    "transactionType": 1,
+                                                    "transactionDateTime": "2024-04-20T10:39:06.000Z",
+                                                    "paymentBreakdown": {
+                                                        "currencyId": 1,
+                                                        "subtotal": 100,
+                                                        "processingFee": 12.04,
+                                                        "processingFeeBreakdown": {
+                                                            "gatewayProcessingFee": 3.99,
+                                                            "serviceFee": 7,
+                                                            "taxOnServiceFee": 1.05
+                                                        },
+                                                        "taxes": [
+                                                            {
+                                                                "taxType": "vat",
+                                                                "taxPercent": 15,
+                                                                "taxAmount": 15,
+                                                                "taxTitle": "VAT"
+                                                            }
+                                                        ],
+                                                        "total": 127.04
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "customer-ticket-details": {
+            "summary": "Customer ticket details",
+            "description": "This API used to display customer ticket details.",
+            "tags": [
+                "customerTicket"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "path",
+                    "name": "booking_id",
+                    "description": "booking_id (encrypted)",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "example": ""
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "When cutomer ticket details displayed successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": null
+                                    },
+                                    "code": {
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {
+                                            "bookingId": "vbmOeY",
+                                            "eventName": "Event2",
+                                            "address": "Pipliyahana Road, above ICICI Bank, opposite Scheme No. 140, Brajeshwari Extension, Greater Brajeshwari, Indore, Madhya Pradesh, India",
+                                            "startDate": "2024-06-12",
+                                            "endDate": "2024-11-12",
+                                            "eventStartAt": "09:28:00",
+                                            "eventEndAt": "09:58:00",
+                                            "grouppedTicketList": [
+                                                {
+                                                    "eventTicketTypeId": "zbq2dp",
+                                                    "ticketType": "VIP@",
+                                                    "totalPurchased": 2,
+                                                    "totalAvailable": 1,
+                                                    "totalShared": 1,
+                                                    "ticketDescription": "TG",
+                                                    "priceOfTicket": 259.8,
+                                                    "ticketList": [
+                                                        {
+                                                            "isShared": 1,
+                                                            "sharedToEmail": "abhi@gmail.com",
+                                                            "sharedAt": "2024-06-11T13:30:25.000Z",
+                                                            "isScanned": 0,
+                                                            "scannedAt": null,
+                                                            "qrSecretCode": "{\"ticketId\":\"bd09545b2e431c106b3c3fda549393c8c462fae30d56512d46d01192d86443cb\",\"eventId\":\"lejRej\",\"organizationId\":\"vbmOeY\"}",
+                                                            "eventTicketTypeId": "zbq2dp",
+                                                            "ticketId": "penRe7"
+                                                        },
+                                                        {
+                                                            "isShared": 0,
+                                                            "sharedToEmail": null,
+                                                            "sharedAt": null,
+                                                            "isScanned": 0,
+                                                            "scannedAt": null,
+                                                            "qrSecretCode": "{ \"ticketId\": \"8893233c0622bdec4ee1fca9615858fb3e9fb9a46dbbd7bb11af9c8d3ec98abb9a3ec9cd44ce933b4e42670442ad7a8f4ca5c21330077f50ce0f2cc78b7b4332\",\"eventId\":\"lejRej\",\"organizationId\":\"vbmOeY\" }",
+                                                            "eventTicketTypeId": "zbq2dp",
+                                                            "ticketId": "mepQ6a"
+                                                        },
+                                                        {
+                                                            "isShared": 0,
+                                                            "sharedToEmail": null,
+                                                            "sharedAt": null,
+                                                            "isScanned": 0,
+                                                            "scannedAt": null,
+                                                            "qrSecretCode": "{ \"ticketId\": \"17a8621375b90bbe32a65110235dbdbe324f92b08c3455aefb7c9a4f67231e9839cfe7b9be2f2dd94203c87263bd545bb6a4538b35ca118d84270503b155a44c\",\"eventId\":\"lejRej\",\"organizationId\":\"vbmOeY\" }",
+                                                            "eventTicketTypeId": "zbq2dp",
+                                                            "ticketId": "zbqYrb"
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "eventTicketTypeId": "DdwRb1",
+                                                    "ticketType": "RRRR",
+                                                    "totalPurchased": 4,
+                                                    "totalAvailable": 4,
+                                                    "totalShared": 0,
+                                                    "ticketDescription": "Dfs",
+                                                    "priceOfTicket": 4888,
+                                                    "ticketList": [
+                                                        {
+                                                            "isShared": 0,
+                                                            "sharedToEmail": null,
+                                                            "sharedAt": null,
+                                                            "isScanned": 0,
+                                                            "scannedAt": null,
+                                                            "qrSecretCode": "{ \"ticketId\": \"b3094bbd9e3177868e24662a8130511e3fc78a785e91ffd07c0d104a42e4a65f2df83881bcf337b5690793a555cd3f3a56444446d1ea37b1a5199096305e49c5\",\"eventId\":\"lejRej\",\"organizationId\":\"vbmOeY\" }",
+                                                            "eventTicketTypeId": "DdwRb1",
+                                                            "ticketId": "vbmOeY"
+                                                        },
+                                                        {
+                                                            "isShared": 0,
+                                                            "sharedToEmail": null,
+                                                            "sharedAt": null,
+                                                            "isScanned": 0,
+                                                            "scannedAt": null,
+                                                            "qrSecretCode": "{ \"ticketId\": \"713872e500fe3d7515f7fca2d6b1b0dcf0a09a9ab4c6942858d07a1fb4642b3c6c09fc88a74d32fc6480fec6e898ef34c7e8e8744a7be3622ec66bcb50307056\",\"eventId\":\"lejRej\",\"organizationId\":\"vbmOeY\" }",
+                                                            "eventTicketTypeId": "DdwRb1",
+                                                            "ticketId": "nel56a"
+                                                        },
+                                                        {
+                                                            "isShared": 0,
+                                                            "sharedToEmail": null,
+                                                            "sharedAt": null,
+                                                            "isScanned": 0,
+                                                            "scannedAt": null,
+                                                            "qrSecretCode": "{ \"ticketId\": \"174a3e5fad7370c1d29266effb644d353080f049974703e2862dc7ab52593a3f7ee981ca8e9c7fb32e76b7f1637a52bcf1be8fa2944ba44c062d5a205345fe65\",\"eventId\":\"lejRej\",\"organizationId\":\"vbmOeY\" }",
+                                                            "eventTicketTypeId": "DdwRb1",
+                                                            "ticketId": "vbmQ0b"
+                                                        },
+                                                        {
+                                                            "isShared": 0,
+                                                            "sharedToEmail": null,
+                                                            "sharedAt": null,
+                                                            "isScanned": 0,
+                                                            "scannedAt": null,
+                                                            "qrSecretCode": "{ \"ticketId\": \"e9cfffe5698f349d8fffd10ab87bd59111d489982f9216c25775f68de7137c2abd164984745675c8751a47d46d968d2ede582554835642e320b6da4e5aebb8ea\",\"eventId\":\"lejRej\",\"organizationId\":\"vbmOeY\" }",
+                                                            "eventTicketTypeId": "DdwRb1",
+                                                            "ticketId": "penrle"
+                                                        },
+                                                        {
+                                                            "isShared": 0,
+                                                            "sharedToEmail": null,
+                                                            "sharedAt": null,
+                                                            "isScanned": 0,
+                                                            "scannedAt": null,
+                                                            "qrSecretCode": "{ \"ticketId\": \"264cfe900a3a88dc5c5f52e701981ea3875d03a29a37fdd0bd2ddfbeda1bd1da5bc3ad6b0bc04442792417217c3d8644dba028b172495867801dbe902bc366dd\",\"eventId\":\"lejRej\",\"organizationId\":\"vbmOeY\" }",
+                                                            "eventTicketTypeId": "DdwRb1",
+                                                            "ticketId": "xboQKe"
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "paymentBreakdown": {
+                                                "currencyId": 1,
+                                                "subtotal": 100,
+                                                "processingFee": 12.04,
+                                                "processingFeeBreakdown": {
+                                                    "gatewayProcessingFee": 3.99,
+                                                    "serviceFee": 7,
+                                                    "taxOnServiceFee": 1.05
+                                                },
+                                                "taxes": [
+                                                    {
+                                                        "taxType": "vat",
+                                                        "taxPercent": 15,
+                                                        "taxAmount": 15,
+                                                        "taxTitle": "VAT"
+                                                    }
+                                                ],
+                                                "total": 127.04
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "When having validation errors.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 100
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 101
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 102
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 104
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 103
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "customer-share-tickets": {
+            "summary": "Share tickets",
+            "description": "This API use to share tickets on mail.",
+            "tags": [
+                "customerTicket"
+            ],
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "requestBody": {
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "bookingId",
+                                "ticketIds",
+                                "email",
+                                "startDate",
+                                "endDate",
+                                "startAt",
+                                "endAt"
+                            ],
+                            "properties": {
+                                "bookingId": {
+                                    "type": "integer",
+                                    "description": "Enter booking id",
+                                    "example": "lejRej"
+                                },
+                                "ticketIds": {
+                                    "type": "array",
+                                    "description": "Enter ticket ids example- lejRej,erdTde",
+                                    "example": [
+                                        "lejRej",
+                                        "erdTde"
+                                    ]
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Enter email",
+                                    "example": "devid@gmail.com"
+                                },
+                                "startDate": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "Enter event start date in YYYY-MM-DD format",
+                                    "example": "2023-09-05"
+                                },
+                                "endDate": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "Enter event end date in YYYY-MM-DD format",
+                                    "example": "2023-09-10"
+                                },
+                                "startAt": {
+                                    "type": "string",
+                                    "format": "time",
+                                    "description": "Enter event start time hh:mm:ss format",
+                                    "example": "11:00:00"
+                                },
+                                "endAt": {
+                                    "type": "string",
+                                    "format": "time",
+                                    "description": "Enter event end time hh:mm:ss format",
+                                    "example": "15:30:00"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": true
+            },
+            "responses": {
+                "200": {
+                    "description": "When ticket shared successfully.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 200
+                                    },
+                                    "data": {
+                                        "type": "object",
+                                        "example": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Validation errors.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "code": {
+                                                "type": "number",
+                                                "example": 100
+                                            },
+                                            "errors": {
+                                                "type": "object",
+                                                "example": [
+                                                    "api access key is missing."
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "403": {
+                    "description": "when access token not sent.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 103
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "when access token invalid.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "number",
+                                        "example": 104
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

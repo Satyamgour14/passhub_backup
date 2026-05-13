@@ -1,0 +1,212 @@
+/**
+ * apply dynamic ordering and sorting
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = function (knex) {
+    return knex.raw(`DROP PROCEDURE IF EXISTS get_all_event_list`)
+        .then(() => {
+            return knex.raw(`CREATE PROCEDURE get_all_event_list(
+        IN eventStatusValue VARCHAR(2), 
+        IN searchValue VARCHAR(100), 
+        IN startDateValue VARCHAR(20), 
+        IN endDateValue VARCHAR(20), 
+        IN fundReleaseValue VARCHAR(4), 
+        IN organizerIdValue VARCHAR(20), 
+        IN pastOrUpcommingValue VARCHAR(2), 
+        IN startValue VARCHAR(20), 
+        IN limitValue VARCHAR(20), 
+        IN currentDateValue DATE,
+        IN orderByValue VARCHAR(50),
+        IN orderValue VARCHAR(10)
+
+    ) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+    BEGIN
+        DECLARE sql_query TEXT;
+
+        SET @sql_query = '
+            SELECT 
+            events.id,
+            events.event_name as eventName,
+            events.address as location,
+            IFNULL(MIN(events_tickets.price), 0) minPrice,
+            IFNULL(MAX(events_tickets.price), 0) maxPrice,
+            SUM(events_tickets.price * events_tickets.booked_quantity) AS totalSales,
+            events.start_date as startDate,
+            events.end_date as endDate,
+            events.start_at as startAt,
+            events.end_at as endAt,
+            events.fund_released as fundReleased,
+            CONCAT(users.first_name, " ", users.last_name) userName,
+            currency_meta.currency_symbol as currencySymbol,
+            events.time_zone as timeZone,
+            events.cover_image as coverImage 
+            FROM events   
+        ';
+
+        SET @sql_query = CONCAT(@sql_query,' LEFT JOIN users ON users.id = events.organizer_id 
+            LEFT JOIN events_tickets ON events_tickets.event_id = events.id
+            LEFT JOIN currency_meta ON currency_meta.id = events.currency_id
+            WHERE events.status = ', eventStatusValue ,' AND events.is_deleted = 0');
+
+        IF startDateValue != '' THEN
+            SET @sql_query = CONCAT(@sql_query, " AND events.start_date >= '", startDateValue, "' ");
+        END IF;   
+        
+        IF endDateValue != '' THEN
+            SET @sql_query = CONCAT(@sql_query, " AND events.end_date <= '", endDateValue, "' ");
+        END IF;
+        
+        IF pastOrUpcommingValue = "1" THEN
+            SET @sql_query = CONCAT(@sql_query, " AND events.end_date >= '", currentDateValue, "' ");
+        END IF;
+        
+        IF pastOrUpcommingValue = "0" THEN
+            SET @sql_query = CONCAT(@sql_query, " AND events.end_date < '", currentDateValue, "' ");
+        END IF;
+
+        IF searchValue != '' THEN
+            SET @sql_query = CONCAT(@sql_query, " AND (
+                    events.event_name LIKE ? 
+                    OR users.first_name LIKE ? 
+                    OR users.last_name LIKE ? 
+                    OR events.address LIKE ?)");
+        END IF;
+
+        IF fundReleaseValue != '' THEN
+            SET @sql_query = CONCAT(@sql_query, " AND events.fund_released = '", fundReleaseValue, "' ");
+        END IF;
+        
+        IF organizerIdValue != '' THEN
+            SET @sql_query = CONCAT(@sql_query, " AND events.organizer_id = '", organizerIdValue, "' ");
+        END IF;
+
+        SET @sql_query = CONCAT(@sql_query, " GROUP BY events.id  ORDER BY ", orderByValue, ' ',  orderValue);
+
+        SET @sql_query = CONCAT(@sql_query, ' LIMIT ', limitValue, ' OFFSET ', startValue ,' ');
+
+
+        PREPARE final_query FROM @sql_query;
+        IF searchValue != '' THEN
+            SET @searchValue = CONCAT('%', searchValue, '%');
+            EXECUTE final_query USING @searchValue, @searchValue, @searchValue, @searchValue;
+        ELSE
+            EXECUTE final_query;
+        END IF;
+    
+    DEALLOCATE PREPARE final_query;
+END`);
+        })
+};
+
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.down = function (knex) {
+    return knex.raw(`DROP PROCEDURE get_all_event_list`)
+    .then(() => {
+        return knex.raw(`CREATE PROCEDURE get_all_event_list(
+IN eventStatusValue VARCHAR(2), 
+IN fetchCount VARCHAR(2), 
+IN searchValue VARCHAR(100), 
+IN startDateValue VARCHAR(20), 
+IN endDateValue VARCHAR(20), 
+IN fundReleaseValue VARCHAR(4), 
+IN organizerIdValue VARCHAR(20), 
+IN pastOrUpcommingValue VARCHAR(2), 
+IN startValue VARCHAR(20), 
+IN limitValue VARCHAR(20), 
+IN currentDateValue DATE
+) NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+BEGIN
+DECLARE sql_query TEXT;
+
+IF fetchCount = 1 THEN
+
+    SET @sql_query = 'SELECT COUNT(events.id) AS event_count ';
+ELSE
+
+    SET @sql_query = '
+        SELECT 
+            events.id,
+            events.event_name as eventName,
+            events.address as location,
+            IFNULL(MIN(events_tickets.price), 0) minPrice,
+            IFNULL(MAX(events_tickets.price), 0) maxPrice,
+            SUM(events_tickets.price * events_tickets.booked_quantity) AS totalSales,
+            events.start_date as startDate,
+            events.end_date as endDate,
+            events.start_at as startAt,
+            events.end_at as endAt,
+            events.fund_released as fundReleased,
+            CONCAT(users.first_name, " ", users.last_name) userName,
+            currency_meta.currency_symbol as currencySymbol,
+            events.time_zone as timeZone,
+            events.cover_image as coverImage 
+        ';
+END IF;
+
+SET @sql_query = CONCAT(@sql_query, 'FROM events LEFT JOIN users ON users.id = events.organizer_id ');
+
+IF fetchCount != 1 THEN
+    SET @sql_query = CONCAT(@sql_query, 'LEFT JOIN events_tickets ON events_tickets.event_id = events.id
+                            LEFT JOIN currency_meta ON currency_meta.id = events.currency_id
+                            ');
+END IF;
+
+SET @sql_query = CONCAT(@sql_query, 'WHERE events.status = ', eventStatusValue ,' AND events.is_deleted = 0  ');
+
+IF startDateValue != '' THEN
+    SET @sql_query = CONCAT(@sql_query, " AND events.start_date >= '", startDateValue, "' ");
+END IF;   
+
+IF endDateValue != '' THEN
+    SET @sql_query = CONCAT(@sql_query, " AND events.end_date <= '", endDateValue, "' ");
+END IF;
+
+IF pastOrUpcommingValue = "1" THEN
+    SET @sql_query = CONCAT(@sql_query, " AND events.end_date >= '", currentDateValue, "' ");
+END IF;
+
+IF pastOrUpcommingValue = "0" THEN
+    SET @sql_query = CONCAT(@sql_query, " AND events.end_date < '", currentDateValue, "' ");
+END IF;
+
+IF searchValue != '' THEN
+    SET @sql_query = CONCAT(@sql_query, " AND (
+            events.event_name LIKE ? 
+            OR users.first_name LIKE ? 
+            OR users.last_name LIKE ? 
+            OR events.address LIKE ?)");                                    
+END IF;
+
+IF fundReleaseValue != '' THEN
+    SET @sql_query = CONCAT(@sql_query, " AND events.fund_released = '", fundReleaseValue, "' ");
+END IF;
+
+IF organizerIdValue != '' THEN
+    SET @sql_query = CONCAT(@sql_query, " AND events.organizer_id = '", organizerIdValue, "' ");
+END IF;
+
+IF fetchCount != 1 THEN                  
+    SET @sql_query = CONCAT(@sql_query, " GROUP BY events.id ORDER BY events.start_date DESC");
+END IF;
+
+IF fetchCount != 1 THEN
+    SET @sql_query = CONCAT(@sql_query, ' LIMIT ', limitValue, ' OFFSET ', startValue ,' ');
+END IF;
+
+PREPARE final_query FROM @sql_query;
+IF searchValue != '' THEN
+    SET @searchValue = CONCAT('%', searchValue, '%');
+    EXECUTE final_query USING @searchValue, @searchValue, @searchValue, @searchValue;
+ELSE
+    EXECUTE final_query;
+END IF;
+
+
+DEALLOCATE PREPARE final_query;
+END`);
+    })
+};
